@@ -1,0 +1,169 @@
+\documentclass{article}
+\input{../../preamble}
+\title{Contextual Tone and Variable-Length Alignment for Singable Lyrics and Melody\\A Research Protocol}
+\providecommand{\AuthorDisclosure}{CRediT roles, funding, and competing interests remain unconfirmed.}
+\author{\PaperAuthor}
+\date{Protocol draft --- 4 November 2026 --- Not for submission}
+\begin{document}
+\maketitle
+\begin{abstract}
+A lexical tone does not determine a fixed musical pitch, and a syllable need not correspond to exactly one note. This protocol asks whether contextual pronunciation and variable-length alignment improve the intelligibility of generated melodies for fixed Mandarin lyrics without an unacceptable loss of melodic naturalness. We specify a finite-state alignment distribution with an exact dynamic program under an explicit local factorization, a duration-feasible note decoder, and a separate diagnostic relation model whose parameters do not train the generator. Same-budget ablations distinguish contextual features, flexible alignment, and candidate selection. The primary endpoint is blinded lyric transcription, with a prespecified naturalness constraint. No corpus, generator, or singing evaluation has been completed. The proposed contribution is a testable alignment and evaluation design; neither multilingual song generation nor an empirical singability gain is claimed as new or established.
+\end{abstract}
+
+\section{Research question and related work}
+Lyrics contain phonemes, pronunciation alternatives, lexical tone or stress, phrase boundaries, and meaning. Singing introduces melodic contour, sustained vowels, ornaments, and breaths. A fixed lexical-tone-to-semitone rule cannot serve as a definition of correct singing. The research question is whether context-aware pronunciation and explicit feasible alignments improve listeners' recovery of fixed lyrics while preserving musical naturalness.
+
+H1 predicts lower transcription error than a same-budget model using isolated lexical-tone features. H2 predicts an additional gain from variable-length alignment over a one-note-per-syllable or fixed-span control. H3 predicts that a relation-based re-ranker improves independent listening outcomes beyond likelihood selection from the \emph{same} candidates. Failure of naturalness non-inferiority invalidates the combined benefit claim even if transcription improves. Improvement only in an internal tone score supports none of these hypotheses.
+
+SongComposer already models Chinese and English lyrics and melodies through a tuple representation~\cite{ding2025songcomposer}. ARIA studies Cantonese lyric authoring with audio-driven tone relations~\cite{li2026aria}. Table~\ref{tab:neighbors} identifies the permitted comparisons. The candidate does not claim to introduce Chinese support, tonal-language conditioning, or joint lyric--melody generation. Its distinctiveness must be established by the completed related-work review and controlled experiments.
+
+\begin{table}[t]
+\centering\small
+\caption{Nearest work and matching task boundaries. Differences listed here are proposed study dimensions, not confirmed novelty.}
+\label{tab:neighbors}
+\begin{tabularx}{\linewidth}{@{}P{0.19\linewidth}YY@{}}
+\toprule
+System & Relevant established scope & Fair role in this study \\
+\midrule
+SongComposer~\cite{ding2025songcomposer} & Chinese/English lyric--melody modeling with tuple representations & Compare supported fixed-lyrics symbolic generation; match language, information, and candidate budget. \\
+ARIA~\cite{li2026aria} & Audio-driven tone relations for Cantonese lyric authoring & Separate Cantonese/audio-to-lyrics task; not a forced Mandarin lyrics-to-melody baseline. \\
+Proposed alignment model & Contextual features, feasible duration plans, independent relation re-ranking & Isolate each component and test listener comprehension rather than only rule agreement. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Scope, representation, and task interface}
+The first study fixes Mandarin lyrics and generates a melody within a supplied phrase duration, performer range, and style request. Cantonese and English stress studies are distinct extensions requiring their own licensed data and competent listeners. Joint lyric generation is excluded: changing vocabulary can make comprehension easier without improving melody alignment.
+
+The interface is
+\begin{equation}
+\operatorname{Compose}(L,R,c,\xi)\longrightarrow(M,A,\mathcal D),
+\end{equation}
+where $L=(l_1,\ldots,l_S)$ are syllables, $R$ contains contextual pronunciation alternatives and confidence, $c$ supplies a duration grid, range, phrase boundaries, and style, and $\xi$ fixes sampling. The output contains note/rest events $M$, an explicit alignment plan $A$, and feasibility diagnostics $\mathcal D$. Features in $R$ come from the provided lyrics and permitted linguistic resources, never from the desired target performance. A deterministic lexicon baseline and human-reviewed ambiguous cases isolate preprocessing error.
+
+Durations are positive integer grid units; the grid resolution and score-to-grid conversion error are recorded. We first operate on annotated score phrases, not unconstrained expressive performance timing. Within a phrase, syllable $s$ receives an optional preceding rest $g_s$, a positive voiced duration $\ell_s$, and $r_s$ articulated note events. Melisma permits $r_s>1$. Successive syllables at the same pitch require distinct articulation events or explicit syllabic subdivisions. A true tie extends a note without re-articulation: tied score fragments are merged before plan construction, with the original tie annotation retained. Rests have no syllable label.
+
+\section{A finite-state alignment model}
+\subsection{Feasible plans and exact dynamic programming}
+Let the phrase budget be $H$ grid units. A plan is $A=((g_s,\ell_s,r_s))_{s=1}^S$ with
+\begin{equation}
+0\leq g_s\leq G,\qquad 1\leq\ell_s\leq D,\qquad
+1\leq r_s\leq\min(J,\ell_s),\qquad
+\sum_s(g_s+\ell_s)=H.
+\end{equation}
+The capacity limits $G,D,J$ will be fixed and published before the study, not fitted secretly on test failures. Optional rests are allowed only at permitted positions. Required breath gaps, externally supplied phrase boundaries, and partial annotations restrict the admissible transition set. The first plan has no within-syllable rest; examples requiring one must be recorded as outside this representation rather than silently altered. Trailing silence is supplied as a separate fixed suffix in this first version. Infeasible lyric/budget combinations must be returned explicitly instead of deleting syllables.
+
+A local score $a_\theta(s,h,g,\ell,r\mid L,R,c)$ is computed from fixed encoded lyric context and the current used-duration coordinate $h$. It may not depend on unrecorded earlier plan choices or generated note history. The sum-product construction follows established segmental-model inference~\cite{sarawagi2004semimarkov}; the plan variables are a modeling choice, not a new dynamic-programming algorithm. The local factorization makes the following recurrence exact. Set $F(0,0)=0$ and $F(0,h)=-\infty$ for $h\ne0$. For every admissible transition with $h'=h+g+\ell\leq H$, accumulate
+\begin{equation}
+F(s,h')=\operatorname{LSE}_{h,g,\ell,r:\,h'=h+g+\ell}
+\left[F(s-1,h)+a_\theta(s,h,g,\ell,r\mid L,R,c)\right].
+\end{equation}
+The normalizer is $\log Z_\theta=F(S,H)$, and
+\begin{equation}
+p_\theta(A\mid L,R,c)=
+\exp\left\{\sum_s a_\theta(s,h_{s-1},g_s,\ell_s,r_s\mid L,R,c)-\log Z_\theta\right\}.
+\end{equation}
+Replacing log-sum-exp by max yields a maximum-score plan with backpointers; backward sampling from the forward table yields an exact sample from this alignment distribution. If $F(S,H)=-\infty$, no plan exists under the declared constraints.
+
+The recurrence uses $O(SH(G+1)DJ)$ candidate transitions and $O(SH)$ table storage; caching all neural scores adds its own storage and must be reported. The bound includes enumerating alternative note counts $r$, even when they end at the same state. A recurrent score with arbitrary plan-history dependence would invalidate this state space. Adding pronunciation-lattice paths as hidden variables would likewise require explicit state augmentation. The first implementation encodes the available pronunciation distribution as observed features and does not claim exact joint marginalization over linguistic paths.
+
+\subsection{Duration-feasible melody generation}
+Given $A$, an autoregressive note decoder models $p_\theta(M\mid A,L,R,c)$. For syllable $s$, initialize remaining voiced duration $b=\ell_s$. At its $j$th event, with $r_s-j$ events left after it, admissible durations are
+\begin{equation}
+\mathcal V_d(b,j,r_s)=\{1,\ldots,b-(r_s-j)\}.
+\end{equation}
+For the final event the duration is fixed to the remaining $b$. Pitches are drawn from the supplied integer MIDI range; these hard range limits do not imply vocal ease. Feasibility masks are applied before probability normalization in both training and inference. Rest events of length $g_s$ are inserted explicitly and note onsets are cumulative durations. More detailed breath or note-duration bounds require corresponding transition constraints and are future extensions, not implied guarantees.
+
+\paragraph{Feasibility check and proof.}
+For any feasible plan, the duration decoder can assign positive event durations that sum to each $\ell_s$, and hence all events and rests sum to $H$. Initially $\ell_s\geq r_s$. If $b\geq r_s-j+1$, selecting $1\leq d\leq b-(r_s-j)$ leaves $b-d\geq r_s-j$, enough for one positive unit per remaining event. Induction reaches the last event, which receives the positive remainder. The plan constraint then gives total duration $H$. This is a standard correctness invariant, not a theorem about intelligibility or musical quality. $\square$
+
+\subsection{Learning and executable workflow}
+The joint model is
+\begin{equation}
+p_\theta(M,A\mid L,R,c)=p_\theta(A\mid L,R,c)\,p_\theta(M\mid A,L,R,c).
+\end{equation}
+For complete annotations, train the corresponding negative log likelihood
+\begin{equation}
+\mathcal L_{\mathrm{gen}}=-\log p_\theta(A\mid L,R,c)
+-\sum_j\log p_\theta(m_j\mid m_{<j},A,L,R,c).
+\end{equation}
+Both terms update $\theta$. The alignment term is computed by the finite-state normalizer above. If loss reweighting is introduced, it is a separate validation-selected ablation rather than the exact joint likelihood.
+
+For partially annotated plans, a constrained recurrence can compute
+$-\log\sum_{A\in\mathcal A_{\mathrm{compatible}}}p_\theta(A\mid L,R,c)$ for the \emph{alignment branch}. The first implementation trains the melody branch only where an alignment plan is annotated. It does not claim that this recurrence exactly marginalizes the history-dependent melody likelihood over every alignment. Unknown spans are never invented to obtain a convenient training target.
+
+\begin{enumerate}
+\item Convert an annotated phrase to grid events, preserving rests and articulation semantics. Record quantization error; reject invalid budgets with a reason.
+\item Encode lyrics and contextual pronunciation. Evaluate legal local alignment scores, run the log-sum-exp recurrence, and compute supervised alignment loss.
+\item Teacher-force the annotated melody with the same feasible duration and pitch domains used at inference. Update the generator on valid targets only; report all exclusions.
+\item At inference, compute or sample an alignment, then generate a fixed number of melodies with legal event masks. Return infeasibility and sampling failures alongside successful outputs.
+\item Select candidates by a preregistered rule, render using a fixed singing backend, and retain all candidate identifiers for audit.
+\end{enumerate}
+
+\section{A separate relation diagnostic, not a hidden generator loss}
+A relation classifier $q_\psi$ is trained on observed and deliberately mismatched lyric--melody examples. For the initial study, $\Omega$ contains annotated ordered adjacent-syllable pairs $(s,u)$ with $u=s+1$ within the same phrase; it excludes unannotated or unresolved pairs. The binary label $y_{su}=1$ means that annotators judge the pitch-contour relation between the two syllables' aligned note segments compatible with their contextual pronunciation, and $y_{su}=0$ means incompatible. This is a pair-specific compatibility judgment, not the absolute contour of either syllable or a label for the whole song. The classifier receives the ordered indices and uses $A$ to retrieve their note segments and $R$ to retrieve their linguistic features. With reliability weights $w_{su}\in[0,1]$, its loss is
+\begin{equation}
+\mathcal L_{\mathrm{rel}}(\psi)
+=-\sum_{(s,u)\in\Omega}w_{su}\log q_\psi(y_{su}\mid s,u,M,A,R,c).
+\end{equation}
+Matching and mismatching examples share linguistic context so that lexical tone alone cannot reveal the answer. Unresolved judgments are retained in the annotation manifest and masked from this classifier loss, not converted to negative labels. Within-syllable melismatic relations and nonadjacent pairs are outside this initial diagnostic. These labels encode annotator judgments about contextual pitch relations, not a universal speech-to-song law. Independent parameters and observed $M,A$ mean this loss has no gradient to generator parameters $\theta$; it is not part of $\mathcal L_{\mathrm{gen}}$.
+
+An optional frozen re-ranker uses a validation-selected combination of length-normalized generator likelihood and the mean of $\log q_\psi(1\mid s,u,M,A,R,c)$ over eligible ordered adjacent pairs. That eligibility set is determined from the supplied lyrics and pronunciation-availability policy before candidate generation; it does not use test compatibility labels. An empty set contributes zero relation score and a diagnostic flag. The exact candidate count, normalization, weight, and tie-breaking rule are fixed before test evaluation. Its comparator receives the \emph{identical candidates} and selects by likelihood alone. A classifier that rewards its own preferred contours is not an independent evaluator. H3 requires listener evidence and could fail despite a large relation-score increase.
+
+\section{Data, rendering, and contamination control}
+SongCompose and resources described by ARIA are candidate sources, subject to release, access, and use-term verification. No acquisition or permission is asserted. If syllable timing, score alignment, pronunciation context, or sung audio is unavailable, the study must collect consented annotations or reduce its scope.
+
+Records retain composition and lyric-work groups, source hashes, language/dialect, singer and performance IDs, notes, syllable/phoneme timing, pronunciation alternatives, annotator confidence, and source terms. Covers, alternate performances, translations, transpositions, and augmentations stay with the underlying work. Splits precede phrase segmentation. Near-duplicate lyric passages and melodies are reviewed across splits. A singer-held-out test is separate from work holdout; neither implies a dialect-held-out result.
+
+Every primary system must share lyrics, duration budget, voice range, style request, candidate count, and singing synthesizer settings. This controls rendering variation but may privilege a representation; a consented human-singing sensitivity study is planned. Without sung realizations there can be no intelligibility conclusion. Systems will be evaluated both on teacher-provided plans as a diagnostic and on their own predicted plans as the principal end-to-end condition; only the latter includes alignment errors.
+
+Listeners transcribe without seeing the source lyrics. To avoid memory contamination, a listener does not hear multiple systems' versions of the same lyric during transcription; a balanced assignment links systems across listeners and works. A separate naturalness/ease-of-singing panel can receive paired audio in randomized order. Dialect competence, playback settings, compensation, exclusions, and annotation instructions are fixed in advance. No recruitment or ethics approval is claimed as completed.
+
+\section{Comparisons and statistical decision rules}
+Necessary controls include a fixed-offset tone heuristic, the same sequence model without tone features, isolated lexical-tone embeddings, contextual features with fixed alignment, and the full variable-length model. Data and optimization budgets are matched for internal ablations. Removing contextual features, alignment uncertainty, or relation re-ranking tests distinct claims. A fixed-span ablation must have a declared policy for lyrics whose lengths make that representation infeasible; exclusion rates are part of the result.
+
+The primary endpoint is Mandarin character transcription error rate, computed from blinded transcripts using a frozen normalization and accepted-alternative policy. Homophonic alternatives and pronunciation-versus-orthography ambiguity require adjudication rules set without system identities. Syllable/phoneme error is a secondary diagnostic. Phrase error rates are averaged within compositions before equal-work aggregation. Failure to produce a renderable output is counted and assigned a predefined missing-output policy rather than silently removed; a null transcription has deletion error one. Insertion errors are not arbitrarily clipped.
+
+Let $\Delta_E$ denote candidate-minus-baseline transcription error and $\Delta_N$ the difference in anchored naturalness. The combined claim requires supported $\Delta_E<0$ and non-inferiority $\Delta_N>-\delta_N$, with the margin $\delta_N$ justified by an independent listener pilot. The final statistical procedure, meaningful comprehension effect, number of works/listeners/seeds, and multiplicity family are unresolved design gates, not retrospective choices. Composition-and-listener resampling or a prespecified crossed model handles dependent judgments; model-seed variation is reported separately.
+
+Secondary measures include alignment span accuracy, quantization error, duration and range compliance, decoding failure, ambiguous-pronunciation errors, melisma strata, and held-out lexical--melodic combinations. Constraints that hold by construction are reported as implementation checks, not empirical evidence for singability. Failure includes no comprehension gain, naturalness degradation beyond the fixed margin, benefits confined to one renderer, or feature gains erased by same-budget controls.
+
+\begin{table}[t]
+\centering\small
+\caption{Proposed contribution and required evidence. No empirical item is complete.}
+\begin{tabularx}{\linewidth}{@{}P{0.24\linewidth}YY@{}}
+\toprule
+Claim & Minimum evidence & Insufficient substitute \\
+\midrule
+Useful contextual tone & Fixed-lyrics transcription gain over isolated-tone control & Higher tone-rule score \\
+Useful variable alignment & End-to-end gain at matched budget; full failure accounting & Teacher-provided alignment only \\
+Beneficial re-ranking & Independent listening gain from identical candidates & Classifier self-score \\
+Feasible output & DP/decoder invariant and edge-case tests & A claim of musical naturalness \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Results status}
+The DP, generator, corpus, and listener study described here are proposed rather than implemented or executed. The recurrence and feasibility argument specify what an implementation must satisfy; they supply no empirical effect size. There are no intelligibility, preference, or alignment-accuracy results, and this draft is not ready for submission as completed research.
+
+\section{Limitations}
+The initial model assumes score-grid timing, bounded syllable spans, supplied phrase budgets, and sufficiently reliable pronunciation features. These choices exclude some expressive timing, long melismas, syllabic ambiguities, and unmetered traditions. Local alignment scores trade expressiveness for tractable inference; history-dependent constraints require a larger state or an explicitly approximate decoder. Singing synthesizer bias, unavailable rights, uncertain tone labels, and listener dialect differences may limit the study. Short Mandarin phrases do not establish poetic quality, long-form coherence, Cantonese competence, or genre-universal composition.
+
+\section{Conclusion}
+The protocol makes alignment feasibility, generator learning, and relation-based diagnosis separate, inspectable components. Its central empirical question is whether contextual pronunciation and variable alignment improve comprehension under a naturalness constraint. The exact dynamic program applies only to the stated local model, and the correctness invariant is not evidence of musical quality. A licensed aligned corpus, implementation tests, matched generation baselines, and independent listening data are required before that question can be answered.
+
+\section*{Availability and disclosures}
+The deliverable currently consists of this protocol and its English execution plan. A future release must include data-access instructions, work-group manifests, annotation schema, reproducible training/decoding code, rendered samples, and consent-compatible listening records. Access restrictions and unavailable assets must remain explicit.
+
+OpenAI Codex assisted with drafting and literature organization. Human investigators must verify linguistic judgments, source rights, and experimental claims. \AuthorDisclosure{} Participant consent, compensation, and any applicable ethics review remain to be arranged. AI is not assigned authorship.
+\paragraph{Code availability.}
+Project code repository: \url{https://github.com/alhambraGod/harmony-forge}.
+
+\clearpage
+\bibliographystyle{plainnat}
+\bibliography{../../references}
+\ifdefined\IncludeNeurIPSChecklist
+\clearpage
+\input{checklist}
+\fi
+\end{document}

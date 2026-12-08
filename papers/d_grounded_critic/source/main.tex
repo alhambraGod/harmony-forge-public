@@ -1,0 +1,171 @@
+\documentclass{article}
+\input{../../preamble}
+\title{Evidence-Localized and Calibrated Music Criticism\\A Research Protocol for Verifiable Feedback}
+\providecommand{\AuthorDisclosure}{CRediT roles, funding, and competing interests are unconfirmed.}
+\author{\PaperAuthor}
+\date{Protocol draft --- 4 November 2026 --- Not for submission}
+\begin{document}
+\maketitle
+\begin{abstract}
+A confident musical explanation can lack evidence even when a model's overall quality score correlates with listener ratings. This protocol studies verifiable factual probes with localized support, calibrated probabilities, and an explicit abstention policy. We specify a staged locator--verifier interface, work-weighted risk--coverage analysis, and controlled evidence substitutions that distinguish using evidence from merely producing plausible text. Observable facts, stylistic judgments, and proposed repairs remain separate. The primary endpoint is Brier score on a fixed probe inventory; valid localization and independent repair evaluation are additional requirements for broader claims. No annotation, model training, calibration, or listening experiment has been executed. Evidence sensitivity is a falsifiable behavioral property in this design, not a demonstrated capability or a proof of causal musical understanding.
+\end{abstract}
+
+\section{Research question and nearest work}
+The central question is whether a music critic can identify \emph{which observable claim is supported, where its support occurs, and when it should abstain}. Producing longer explanations or technical vocabulary is not success. H1 predicts improved work-averaged factual Brier score over a matched-input classifier. H2 predicts that selected evidence supports correct localization and that verdicts respond appropriately to controlled changes in that evidence. H3 predicts that actionable suggestions resolve their target issue without unacceptable collateral changes under an independent executor and evaluator. The three hypotheses require different evidence; a favorable score on one does not establish the others.
+
+MuQ-Eval supplies a learned per-sample music quality metric and studies degradation sensitivity~\cite{zhu2026muqeval}. Music Flamingo studies audio-language music understanding and reasoning~\cite{ghosh2025musicflamingo}. Fr\'echet Audio Distance compares feature distributions~\cite{kilgour2019fad}. Music evaluation is therefore not an empty field, and a global metric is not automatically a local explanation. Table~\ref{tab:neighbors} states fair comparison roles without assuming that untested prior systems cannot perform the proposed task. Novelty remains to be established.
+
+\begin{table}[t]
+\centering\small
+\caption{Nearest work and the precise evidence needed beyond its documented primary task.}
+\label{tab:neighbors}
+\begin{tabularx}{\linewidth}{@{}P{0.18\linewidth}YY@{}}
+\toprule
+System & Relevant scope & Role and comparison boundary \\
+\midrule
+MuQ-Eval~\cite{zhu2026muqeval} & Learned per-sample music quality evaluation & Quality-rating baseline on a matched task; its scalar output is not forced into a localization API. \\
+Music Flamingo~\cite{ghosh2025musicflamingo} & Audio-language music understanding and reasoning & Structured-prompt comparator where its released inputs support the task; freeze prompts and model version. \\
+FAD~\cite{kilgour2019fad} & Distributional audio-feature distance & Dataset-level descriptive reference; not a truth or confidence label for an individual claim. \\
+Proposed critic & Fixed factual probes, evidence spans, calibrated abstention, explicit repair requests & Requires matched-input accuracy, evidence validity, and independent intervention tests. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Task ontology and measurable targets}
+A probe $q=(a,k,I,b)$ specifies a factual property $a$, a part or instrument $k$, an eligible interval $I$, and the reference condition $b$ needed to make the claim meaningful. A record contains audio $X$, optional supplied score/events $G$, binary factual label $y_q$, evidence interval $E_q$ when identifiable, and annotation uncertainty. The output contract is
+\begin{equation}
+\operatorname{Critique}(X,G,\{q\})\longrightarrow
+\{(q,p_q,\widehat E_q,\widehat k_q,d_q,r_q)\},
+\end{equation}
+where $p_q$ estimates factual presence, $d_q$ is a decision or abstention, and $r_q$ is an optional structured repair request. Scores, prompts, and annotations unavailable to the model are not cited as its evidence.
+
+The first inventory contains narrowly operationalized facts: onset deviation beyond a supplied score tolerance; missing presence of a requested instrument in a declared interval; signal clipping under a specified digital criterion; or a note outside a supplied performer range. Digital facts and human-audible facts are distinct labels where they differ. Audio-only and audio-plus-score settings are separate: an audio-only model is not penalized for a deviation unidentifiable without the reference score. The initial localization task restricts eligible probes to at most one annotated event episode within $I$; multi-episode queries are recorded as outside this first scope rather than silently reduced after model evaluation.
+
+Style judgments such as excessive harmonic density require a stated aesthetic goal and retain annotator distributions. They are not pooled with factual binary labels. Suggestions describe an intended intervention, not an observed fact. A changed note is an event difference; calling it musically wrong requires a reference or a declared style constraint. This distinction prevents the synthetic-edit generator from defining universal musical quality.
+
+\section{A staged and inspectable critic}
+\subsection{Locator and verifier interfaces}
+The proposed first implementation deliberately separates locating evidence from verifying it. A query-conditioned temporal encoder predicts start/end logits over audio frames, a null-location logit, and part identity. Valid span candidates satisfy the query interval and a published maximum span duration. A masked softmax over valid spans plus null defines the locator distribution. Positive annotations supervise interval and part; uncertain boundaries use a declared soft target or tolerance set. Missing location annotations are masked, never invented.
+
+At inference, the frozen locator returns a discrete span or null. The verifier receives the \emph{raw audio crop}, the fixed probe, and only the corresponding local reference when that task permits one. It re-encodes the crop; it receives no unrestricted global hidden state from the locator. The interface is
+\begin{equation}
+(\widehat E_q,\widehat k_q)=\operatorname{Locate}(X,G,q),\qquad
+z_q=\operatorname{Verify}(X|_{\widehat E_q},G|_{\widehat E_q},q).
+\end{equation}
+Query coordinates and crop boundaries are logged because they can be shortcuts. A null crop still produces a probability through a documented null token and query prior for complete fixed-probe scoring, but it cannot support a localized positive feedback claim. Whether the pipeline loses too much context is an empirical comparison, not an assumed benefit of a bottleneck.
+
+To avoid training the verifier only on unrealistically accurate in-sample locations, the first implementation partitions training works into locator and verifier subsets. Fit the locator on the first subset, freeze it, and generate crops on the second. Train the verifier on those predicted crops with the original probe labels; do not substitute oracle crops for its principal training condition. A cross-fitted alternative is possible but is a separate configuration requiring its full fold protocol. All comparator supervision budgets are disclosed.
+
+\subsection{Losses and text realization}
+For annotated locator targets, use a masked span/part likelihood loss $\mathcal L_{\mathrm{loc}}$. The verifier uses binary cross entropy,
+\begin{equation}
+\mathcal L_{\mathrm{ver}}=-\sum_q w_q
+\left[y_q\log\sigma(z_q)+(1-y_q)\log(1-\sigma(z_q))\right],
+\end{equation}
+with weights $w_q$ specified by the training sampling policy. Incorrect predicted crops retain the original probe label rather than an invented label of ``absent''; their difficulty is part of the pipeline. A diagnostic oracle-crop verifier quantifies localization losses but is not a deployable main baseline.
+
+A separate evidence-compatibility head can be trained on supported query--crop pairs and matched contradictory crops. Its labels concern \emph{support by the crop}, which is distinct from whether the original full recording contains the event. This distinction prevents a crop-swap augmentation from corrupting the factual target. If used, the auxiliary weight and negative construction are selected on development data, with a no-auxiliary ablation. No unimplemented joint gradient through discrete cropping is claimed.
+
+The first feedback renderer is a template over approved structured facts, confidence, and source intervals. A language decoder is an optional comparison and receives only that structured record and selected evidence summary. It may not invent additional facts, timings, or repair authority. Schema validation checks references to allowed probe IDs; human claim extraction still tests whether free text adds unsupported content. Fluency alone is not evidence fidelity, and template performance is a necessary baseline.
+
+\paragraph{Executable workflow.}
+\begin{enumerate}
+\item Freeze the probe ontology, labels, interval conventions, permissions, and work groups. Partition training works for locator/verifier fitting and reserve distinct development, calibration, policy-selection, and final-test works.
+\item Fit the locator using available span/part labels. Freeze it, generate verifier-training crops, and train the verifier and any separately declared support head.
+\item Use development works for model selection. Fit a scalar temperature on calibration works, and choose abstention policy on policy-selection works. Freeze every component before final test use.
+\item For each fixed test probe, save its raw logit, calibrated probability, predicted span/part, decision, and any structured statement. Score every probe, including null crops and abstentions.
+\item Run predeclared evidence manipulations and repair trials. Preserve failed executions, contradictory evidence, and unsupported statements in the released analysis records.
+\end{enumerate}
+
+\section{Calibration and selective prediction}
+Temperature scaling is an established post-hoc calibration method~\cite{guo2017calibration}. Here a positive temperature $T$ is fitted on held-out calibration works by weighted binary likelihood:
+\begin{equation}
+p_q=\sigma(z_q/T),\qquad T>0.
+\end{equation}
+A fitted temperature is not a guarantee of calibration under a new genre or generator. It must not be retuned on held-out test distributions unless a separate adaptation task is declared. Reliability plots with bin counts, discrimination, prevalence, and subgroup results accompany any scalar calibration summary.
+
+For the fixed factual probe set, let $\omega_q=1/(|\mathcal W|\,|Q_w|)$ for probe $q$ belonging to work $w$, so each work receives equal total weight. The primary endpoint is
+\begin{equation}
+\operatorname{BS}=\sum_{q}\omega_q(p_q-y_q)^2.
+\end{equation}
+It includes every probe regardless of abstention. Consequently, saying less cannot mechanically improve the primary score. Label prevalence affects interpretation, so held-out strata and probe types are reported separately.
+
+Risk--coverage analysis follows established selective-prediction practice~\cite{geifman2017selective}; the formulas below use work weights for this study's dependence structure. For a binary decision $\widehat y_q=\mathbf1[p_q\geq1/2]$, define confidence $s_q=\max(p_q,1-p_q)$ and selection $A_\tau(q)=\mathbf1[s_q\geq\tau]$. Work-weighted coverage and selective error are
+\begin{align}
+C(\tau)&=\sum_q\omega_q A_\tau(q),\\
+R(\tau)&=\frac{\sum_q\omega_q A_\tau(q)\mathbf1[\widehat y_q\ne y_q]}{C(\tau)}.
+\end{align}
+$R$ is undefined, not zero, when $C=0$. A target coverage or risk tolerance is selected using an independent development pilot; the actual threshold is then chosen on policy-selection data and frozen. Realized test coverage can differ under shift and must be reported. A threshold sweep is descriptive analysis, not permission to select the best test threshold. No distribution-free risk guarantee follows from this procedure.
+
+Localized positive feedback requires both selection and a non-null valid support interval. Its support error includes a false positive, wrong part, or insufficient temporal overlap with the annotated evidence. We report positive-claim precision and emitted-positive coverage together: a system cannot appear reliable by making almost no positive claims. Negative factual decisions are scored in the fixed probe task but are not assigned fabricated point evidence for absence. Localization overlap rules and tolerances are fixed from annotation reliability before confirmatory evaluation.
+
+\section{Controlled evidence tests and their interpretation}
+Three manipulations test different failure modes. First, use matched recordings $(X,X')$ with a controlled intervention that changes the probe label from $y$ to $y'$. Define signed sensitivity
+\begin{equation}
+S_{\mathrm{target}}=(y'-y)\,[p_q(X')-p_q(X)].
+\end{equation}
+A positive value is directionally appropriate; it does not alone establish accuracy or calibrated effect magnitude. When both labels are the same under a content-preserving nuisance transformation, report
+$D_{\mathrm{nuis}}=|p_q(X')-p_q(X)|$ alongside any change in localization. Balanced edit intensity and boundary statistics reduce trivial modification cues.
+
+Second, hold the probe and verifier fixed while replacing its selected crop with a matched crop that supports the opposite answer. The crop's support label is independently checked; factual labels for the original full recording are not reused as crop labels. Score changes test whether the verifier actually uses its purported evidence. Template and free-text outputs are checked for the corresponding change in claim content.
+
+Third, remove or obscure the selected evidence and compare with an equally sized unrelated-region removal. Such perturbations can be out of distribution, so matched-energy controls, artifacts, and unusable cases are reported. Evidence removal alone does not prove necessity in the original distribution. Audio interventions, crop swaps, and nuisance checks together establish only conditional behavioral sensitivity under the specified tests. They do not identify a causal model of musical value, prove completeness of the evidence, or turn an attention map into a causal explanation.
+
+\section{Data and annotation protocol}
+Two corpora serve different purposes. A controlled set begins with licensed or consented audio/score pairs and logged local interventions. An independent natural-recording set is annotated without modification traces, testing whether conclusions survive beyond artifacts of the edit generator. Neither corpus has been acquired or annotated here.
+
+Each record includes work/recording IDs, source rights, audio/score availability, uncertain style labels, generator family where relevant, intervention family, factual probe labels, intervals, part labels, and annotator judgments. Every distortion, repair, crop, and alternate version stays with its work. Generator-held-out and style-held-out splits are separate tasks; they are not silently averaged into an in-domain headline. Candidate pretraining overlap is audited where information permits and otherwise recorded as unknown.
+
+At least two qualified independent annotators are planned, with adjudication and disagreement retention. Instructions separate present, absent, unidentifiable, and subjective cases. Unidentifiable labels are not converted to negatives; their rate is reported and they are excluded from binary scoring only by the frozen eligibility rule. The evaluation population therefore consists of identifiable probes, and coverage beyond it is not claimed. Agreement is reported by type and domain. Low reliability narrows the claim rather than justifying selective removal of dissenting raters.
+
+\section{Comparisons, inference, and decision rules}
+Internal controls are a frozen acoustic encoder with probe heads, a whole-clip verifier without localization, the staged local verifier, the same verifier with oracle crops as a diagnostic, and a template versus language-decoder realization. Independent ablations remove support supervision, part identity, or local reference information. Comparable classifiers receive the same calibration budget. A structured-prompt music-language model tests whether prompting alone suffices; its inputs, model version, prompt, candidate count, and failure handling are frozen. MuQ-Eval remains a separate quality-rating baseline on an appropriate task, not a forced localized classifier.
+
+All systems are paired on identical eligible works and probes. Confidence intervals resample works and preserve within-work derivatives. Annotator uncertainty requires a separate analysis or a prespecified crossed model; individual probe labels are not treated as independent songs. Multiple confirmatory claims need a frozen family and correction. An independent pilot must establish label reliability, a meaningful Brier effect, localization tolerance, acceptable coverage, and variance before final sample size selection. None is currently estimated.
+
+H1 fails if factual scoring does not improve over the matched-input classifier. H2 fails if localization is invalid, if contradictory crop swaps leave verdicts unchanged, or if unrelated changes explain the apparent sensitivity. Better Brier score without valid support establishes at most a better factual predictor. A statement-level metric must include unsupported elaborate claims; free-form evaluation cannot ignore them because they are difficult to match to the fixed ontology.
+
+\section{Independent repair evaluation}
+A suggestion specifies a target probe, allowed part/time mask, requested operation, and predicted outcome. A fixed executor or qualified musician applies it without consulting the critic's score for candidate selection. Independent listeners and fact annotators compare original and repaired outputs under blinded randomized presentation. Target resolution, collateral change, and aesthetic preference remain separate outcomes. Deleting all audio may remove a detector response but fails the preservation and musical-content contract.
+
+Unexecutable suggestions, ambiguous instructions, worsening changes, and inconclusive judgments are retained. Analyses account for composition and repeated listener dependence. Improvement according to the same critic is only a diagnostic for self-reward exploitation. H3 requires an external outcome and cannot be inferred from H1 or H2.
+
+\begin{table}[t]
+\centering\small
+\caption{Claim-to-evidence map. Every empirical requirement is pending.}
+\begin{tabularx}{\linewidth}{@{}P{0.23\linewidth}YY@{}}
+\toprule
+Proposed claim & Required independent evidence & Failure or inadequate substitute \\
+\midrule
+Reliable factual prediction & Fixed-probe Brier plus realized coverage & Better score from abstention-only reporting \\
+Evidence-grounded feedback & Correct spans/parts and matched intervention tests & Attention visualization or plausible prose \\
+Robustness & Frozen-calibration held-out-domain analysis & Retuning on the final test domain \\
+Useful repairs & Executed edits, target resolution, collateral checks & The critic rewarding its own suggestions \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Results status}
+No training, annotation, calibration, localization, crop-swap, or repair experiment has been completed. No factual accuracy, human preference, or confidence-interval result is reported. Existing pitch-prediction pilot results elsewhere in the repository do not validate music criticism. The present artifact is a research specification rather than a completed empirical paper.
+
+\section{Limitations}
+A finite verifiable probe inventory captures only a small part of musical value. The initial single-episode localization scope excludes complex overlapping evidence. Source ambiguity, transcription error, uncertain style, unidentifiable facts, and heterogeneous taste limit coverage. A local evidence bottleneck may discard context required for correct interpretation, while synthetic interventions may introduce unrealistic cues. Staged training sacrifices data efficiency and depends on a locator whose errors can dominate the verifier. Calibration and selective risk can shift with prevalence and domain. None of these components supplies an objective universal music-quality score.
+
+\section{Conclusion}
+The proposed study separates factual truth, localized support, confidence, textual realization, and repair effectiveness. Its present contribution is a falsifiable protocol with explicit model interfaces and statistical targets. A successful result would require accurate fixed-probe predictions, valid evidence behavior, and independently useful interventions, each assessed on its own terms. Until the corpora, models, and independent evaluations are executed, those remain open empirical questions.
+
+\section*{Availability, ethics, and disclosures}
+The present artifact is the protocol. A future release must provide claim schemas, consent-compatible annotations, data-access and split manifests, frozen prompts, model/calibration configurations, raw probe predictions, evidence matches, all repair outcomes, and reproducible analysis code. Data and participant records are shared only as their actual permissions allow.
+
+Participant consent, compensation, privacy handling, and applicable institutional review remain to be arranged; no approval is claimed. OpenAI Codex assisted with drafting and source organization. \AuthorDisclosure{} Future human authors must verify the evidence and take responsibility; AI is not an author or an experimental judge in place of independent human evaluation.
+\paragraph{Code availability.}
+Project code repository: \url{https://github.com/alhambraGod/harmony-forge}.
+
+\clearpage
+\bibliographystyle{plainnat}
+\bibliography{../../references}
+\ifdefined\IncludeNeurIPSChecklist
+\clearpage
+\input{checklist}
+\fi
+\end{document}

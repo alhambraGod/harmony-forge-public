@@ -1,0 +1,227 @@
+{
+  "metric_definitions": {
+    "nll": "Mean negative log likelihood in natural-log units per predicted pitch token (130-way output).",
+    "token_accuracy": "Argmax accuracy for the following pitch, including same-onset pitch-ordered events.",
+    "primary_estimand": "Equal-weight mean over held-out works, averaging performances within work and then training seeds.",
+    "delta": "structure_bias minus baseline; negative NLL delta and positive accuracy delta favor structure_bias.",
+    "confidence_interval": "Paired percentile bootstrap of held-out work clusters after seed averaging; conditional on these trained seeds.",
+    "seed_variation": "Separate sample standard deviation and range of work-averaged paired deltas across training seeds; not absorbed into work CI."
+  },
+  "bootstrap_replicates": 2000,
+  "bootstrap_seed": 20261103,
+  "splits": {
+    "test": {
+      "variants": {
+        "baseline": {
+          "macro_work_nll": 4.048232123824986,
+          "macro_work_token_accuracy": 0.031117845430996476,
+          "token_weighted_nll_descriptive": 4.055490778658295,
+          "token_weighted_perplexity_descriptive": 57.71348059132915,
+          "token_weighted_accuracy_descriptive": 0.030081463675213676,
+          "per_seed_macro_work_nll": {
+            "17": 4.042048444874972,
+            "29": 4.0504280110159225,
+            "43": 4.052219915584065
+          }
+        },
+        "structure_bias": {
+          "macro_work_nll": 4.046662329703659,
+          "macro_work_token_accuracy": 0.031499652088844796,
+          "token_weighted_nll_descriptive": 4.053806796539947,
+          "token_weighted_perplexity_descriptive": 57.616373907932804,
+          "token_weighted_accuracy_descriptive": 0.03053774928774929,
+          "per_seed_macro_work_nll": {
+            "17": 4.040461856592187,
+            "29": 4.048762432632047,
+            "43": 4.05076269988674
+          }
+        }
+      },
+      "paired_comparison": {
+        "n_work_clusters": 15,
+        "n_tracks": 16,
+        "n_seeds": 3,
+        "seeds": [
+          17,
+          29,
+          43
+        ],
+        "nll_delta": {
+          "estimate": -0.0015697941213281337,
+          "ci_95": [
+            -0.0020146878392146754,
+            -0.0011276905460217658
+          ],
+          "per_seed_estimates": {
+            "17": -0.0015865882827836408,
+            "29": -0.0016655783838760503,
+            "43": -0.0014572156973247097
+          },
+          "seed_delta_sample_std": 0.00010519165927471764,
+          "seed_delta_range": [
+            -0.0016655783838760503,
+            -0.0014572156973247097
+          ],
+          "per_work_seed_averaged_deltas": {
+            "1084fb3cb6bc491f45e860d578e4aa3c98679d949c4f6bd11edee8d1bf7cf2d3": -0.001517775934189558,
+            "17dde773eb2a5634c3463b4acf29f8d290209ccced4f64dc4aa4fdd4a7ea7dc5": -0.001473532644686711,
+            "1e108f15b785a57e04479bbaf80b950e836dd5b1123d976a389e06db8702f804": -0.0015750357526401377,
+            "54d8bdaefea1189f1632f466903d2e8ba5dc2543dd5fa740ff3365d34ec422a0": -0.00028330790034184855,
+            "73777fb0c678cf8c07bae61381474434e430aea42252b2190700ffd96ee5abf5": -0.0022066672487805286,
+            "a63c2988cee571341da7fbdb83b50bbaf97d6d495c1d6e598685d7ae981fd760": -0.0011024619452655315,
+            "a91cbdde4fc87ab5dbf9b0c34bc6b2b6a41b5c72b5e4b1b1b5339b5a486c2706": -0.002686489800301691,
+            "c291c0ed4d28a4c47a0e4c1adf7b7c827110956f9c48d3d5e383e0953cd20c1d": -0.0014189602419113119,
+            "d656d9c787633f7f6b808913cad379fda3de8b91275ef2006d322a71499ba512": -0.0011490037431940436,
+            "da7027e3150dc688cdd75cb403115087a8a959b0ccec80f62e5774414861be02": -0.00036556294394873845,
+            "db0f5aadda71b57ca1faf9505313d10ed7aa26a8d9129bb6734f64a37cebb034": -0.0003302847966552373,
+            "e23b89ec092fa4d2d7bcf04eb108cbc76fb62031d2a20695c0c7f901bee0e182": -0.0016269345069304109,
+            "f2894cbe261e3773ee14af538298d111347070164a057da01800dfe65a84d15c": -0.0016258611188580592,
+            "fb80b115d2f1f4242e5e3fb3aeb533f4ca167409e775be14e46c4b65ce6faabe": -0.0032757933562000594,
+            "fc500a1d3b437205934e2a0ef86d7de21c350153468ef1f35adf7a2777f7c5a5": -0.002909239886018137
+          }
+        },
+        "accuracy_delta": {
+          "estimate": 0.0003818066578483248,
+          "ci_95": [
+            5.454110174162314e-05,
+            0.0006575787794863314
+          ],
+          "per_seed_estimates": {
+            "17": 0.00010349495701058239,
+            "29": 0.0006271184689153445,
+            "43": 0.00041480654761904753
+          },
+          "seed_delta_sample_std": 0.0002633669305332942,
+          "seed_delta_range": [
+            0.00010349495701058239,
+            0.0006271184689153445
+          ],
+          "per_work_seed_averaged_deltas": {
+            "1084fb3cb6bc491f45e860d578e4aa3c98679d949c4f6bd11edee8d1bf7cf2d3": 0.0008138020833333334,
+            "17dde773eb2a5634c3463b4acf29f8d290209ccced4f64dc4aa4fdd4a7ea7dc5": 0.00028935185185185314,
+            "1e108f15b785a57e04479bbaf80b950e836dd5b1123d976a389e06db8702f804": 0.0001860119047619064,
+            "54d8bdaefea1189f1632f466903d2e8ba5dc2543dd5fa740ff3365d34ec422a0": -0.0009765625,
+            "73777fb0c678cf8c07bae61381474434e430aea42252b2190700ffd96ee5abf5": 0.0008138020833333334,
+            "a63c2988cee571341da7fbdb83b50bbaf97d6d495c1d6e598685d7ae981fd760": 0.0011393229166666667,
+            "a91cbdde4fc87ab5dbf9b0c34bc6b2b6a41b5c72b5e4b1b1b5339b5a486c2706": 0.00048828125,
+            "c291c0ed4d28a4c47a0e4c1adf7b7c827110956f9c48d3d5e383e0953cd20c1d": 0.0006510416666666666,
+            "d656d9c787633f7f6b808913cad379fda3de8b91275ef2006d322a71499ba512": 0.0003255208333333333,
+            "da7027e3150dc688cdd75cb403115087a8a959b0ccec80f62e5774414861be02": -0.0008680555555555547,
+            "db0f5aadda71b57ca1faf9505313d10ed7aa26a8d9129bb6734f64a37cebb034": 0.0002604166666666669,
+            "e23b89ec092fa4d2d7bcf04eb108cbc76fb62031d2a20695c0c7f901bee0e182": 0.0003255208333333333,
+            "f2894cbe261e3773ee14af538298d111347070164a057da01800dfe65a84d15c": 0.0006510416666666666,
+            "fb80b115d2f1f4242e5e3fb3aeb533f4ca167409e775be14e46c4b65ce6faabe": 0.00048828125,
+            "fc500a1d3b437205934e2a0ef86d7de21c350153468ef1f35adf7a2777f7c5a5": 0.0011393229166666667
+          }
+        }
+      }
+    },
+    "val": {
+      "variants": {
+        "baseline": {
+          "macro_work_nll": 4.107929876713657,
+          "macro_work_token_accuracy": 0.02998588903862342,
+          "token_weighted_nll_descriptive": 4.141160512560358,
+          "token_weighted_perplexity_descriptive": 62.87574721977111,
+          "token_weighted_accuracy_descriptive": 0.029796006944444446,
+          "per_seed_macro_work_nll": {
+            "17": 4.101399371254892,
+            "29": 4.107566380857954,
+            "43": 4.114823878028123
+          }
+        },
+        "structure_bias": {
+          "macro_work_nll": 4.106389103440785,
+          "macro_work_token_accuracy": 0.030442872737794616,
+          "token_weighted_nll_descriptive": 4.139591135508899,
+          "token_weighted_perplexity_descriptive": 62.77714885423399,
+          "token_weighted_accuracy_descriptive": 0.030219184027777776,
+          "per_seed_macro_work_nll": {
+            "17": 4.099696780666678,
+            "29": 4.105803665683939,
+            "43": 4.113666863971739
+          }
+        }
+      },
+      "paired_comparison": {
+        "n_work_clusters": 15,
+        "n_tracks": 16,
+        "n_seeds": 3,
+        "seeds": [
+          17,
+          29,
+          43
+        ],
+        "nll_delta": {
+          "estimate": -0.0015407732728715947,
+          "ci_95": [
+            -0.0019562999342336764,
+            -0.0011856480982199659
+          ],
+          "per_seed_estimates": {
+            "17": -0.0017025905882139074,
+            "29": -0.0017627151740158868,
+            "43": -0.0011570140563849898
+          },
+          "seed_delta_sample_std": 0.0003337021031298342,
+          "seed_delta_range": [
+            -0.0017627151740158868,
+            -0.0011570140563849898
+          ],
+          "per_work_seed_averaged_deltas": {
+            "010700ad3aaa55a8e0c8f8ba309dfeb23c4e9f0a8af3444c4e3eba09e660c6a9": -0.0009662436010936896,
+            "07b17c5e8025c5dfdb6bed549aba66253aa6e6901f2d5cd8c7f1cb468a22403e": -0.003410087626737853,
+            "0e8a87de6c7c4d59c39a5c37bf735ea3197ec3df28348ee53bd3716f41ef4696": -0.0019434789040436347,
+            "1499079b6c673d89ba9d1713e5a46e2b75dee3af090b4efea81d33ada98850f2": -0.0009272055079539617,
+            "175d84d72c2b6af1be669b79c1ea4d0fef5b0dbed7f30c6150a834bf0f9906b1": -0.0007292974853153981,
+            "1de36d0be043e545ac06a9761dfa0cac76a5b156b253b8134516da3008d75093": -0.0012755305148089608,
+            "1f8f56638cdc884a5f85a35880c02bfd081a9fe4239d38d7b9917ad9735f5be1": -0.0011979133123531938,
+            "2cce54f211484496778987ab67ceb155b3c0e547f829c0f39e154a1a96b2867d": -0.0005070109748177565,
+            "3d6c0679200cc4b6c9389d59c30fdcde7468b1149f1fa44e3dcff1f08550ca47": -0.0016592007984096806,
+            "62781af5885f1d14a34adcdfff7bd5223c789f462e415a8d07a18486a167466b": -0.001881070202216506,
+            "afa6eb31dbb2832c2183e0ec889e32b94e9ec5284202fe45b9ce82e37b9c721d": -0.0021195141598582268,
+            "b6c372c9893145e7a4298842026eb26334869014742f52c0087a11c508710f8b": -0.0025908696727876546,
+            "d619c0e6ae88aad8c6f431de653a77d185e3c4f184dccbe64466ed31df495df3": -0.0007557701707507173,
+            "e2d5eefb8a5da69daf52527f5cd2bb78d6db0a487d712f48f2b7a54d84f978b8": -0.0013334722801422079,
+            "f919d940443b3895603609617c5c1cb7aa0dce17439865d267426da7c2e39ed0": -0.001814933881784479
+          }
+        },
+        "accuracy_delta": {
+          "estimate": 0.0004569836991711992,
+          "ci_95": [
+            0.00012235308817340088,
+            0.000782522616995273
+          ],
+          "per_seed_estimates": {
+            "17": 0.0003804648042929294,
+            "29": 0.0005551609848484847,
+            "43": 0.0004353253083721834
+          },
+          "seed_delta_sample_std": 8.93392595345236e-05,
+          "seed_delta_range": [
+            0.0003804648042929294,
+            0.0005551609848484847
+          ],
+          "per_work_seed_averaged_deltas": {
+            "010700ad3aaa55a8e0c8f8ba309dfeb23c4e9f0a8af3444c4e3eba09e660c6a9": 0.0011393229166666667,
+            "07b17c5e8025c5dfdb6bed549aba66253aa6e6901f2d5cd8c7f1cb468a22403e": 0.0003255208333333333,
+            "0e8a87de6c7c4d59c39a5c37bf735ea3197ec3df28348ee53bd3716f41ef4696": 0.0,
+            "1499079b6c673d89ba9d1713e5a46e2b75dee3af090b4efea81d33ada98850f2": -0.0008138020833333334,
+            "175d84d72c2b6af1be669b79c1ea4d0fef5b0dbed7f30c6150a834bf0f9906b1": 0.0009469696969696961,
+            "1de36d0be043e545ac06a9761dfa0cac76a5b156b253b8134516da3008d75093": 1.1564823173178713e-18,
+            "1f8f56638cdc884a5f85a35880c02bfd081a9fe4239d38d7b9917ad9735f5be1": 0.0006510416666666666,
+            "2cce54f211484496778987ab67ceb155b3c0e547f829c0f39e154a1a96b2867d": 0.00017361111111110933,
+            "3d6c0679200cc4b6c9389d59c30fdcde7468b1149f1fa44e3dcff1f08550ca47": 0.00016276041666666666,
+            "62781af5885f1d14a34adcdfff7bd5223c789f462e415a8d07a18486a167466b": 0.0016276041666666667,
+            "afa6eb31dbb2832c2183e0ec889e32b94e9ec5284202fe45b9ce82e37b9c721d": 0.0006510416666666666,
+            "b6c372c9893145e7a4298842026eb26334869014742f52c0087a11c508710f8b": 0.0002003205128205144,
+            "d619c0e6ae88aad8c6f431de653a77d185e3c4f184dccbe64466ed31df495df3": 0.00146484375,
+            "e2d5eefb8a5da69daf52527f5cd2bb78d6db0a487d712f48f2b7a54d84f978b8": 0.0008138020833333334,
+            "f919d940443b3895603609617c5c1cb7aa0dce17439865d267426da7c2e39ed0": -0.00048828125
+          }
+        }
+      }
+    }
+  },
+  "scope": "Small MAESTRO pitch-prediction pilot; no listening-quality, score-structure or cross-genre claim."
+}

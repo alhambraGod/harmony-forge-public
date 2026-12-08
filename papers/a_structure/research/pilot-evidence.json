@@ -1,0 +1,159 @@
+{
+  "created_date": "2026-11-04",
+  "status": "Small real pilot plus post-pilot descriptive diagnosis; paper incomplete",
+  "sources": {
+    "results/pilot/maestro_pilot_20261104/summary.json": "849c3eeae1e4b29bf33a4cf8814af5014971f10287317a9788a9187d7c79d03c",
+    "results/pilot/maestro_pilot_20261104/dataset_manifest.json": "a69a9a769e81fd1d2f4064904a2cd63c42b942b36c965e597ca90fabbb4b2cad",
+    "results/pilot/maestro_pilot_20261104/per_track.csv": "8418d13f377f4416bfdab765b3b5b751657e1ed63f1219172f9d78e6085bb21d",
+    "results/pilot/maestro_pilot_20261104/run_manifest.json": "6bce054df7fab3b7b2dd5691db1b88011341f8e062beeeefe102d28e8b37fd15",
+    "results/diagnostics/count_baselines_20261104/summary.json": "e4803f1e5ac04966a78fc90e4da86d4b460cdb54836c0f2dd59592d76492732a",
+    "results/diagnostics/count_baselines_20261104/selection.json": "7924d3a48f7d0e44a30e0abe1fc5bb89d7ebe408b9a127c699d7ef34af9ef56b",
+    "results/diagnostics/count_baselines_20261104/per_track.csv": "e9395413f94cd3352bc97354e9d0d77d3b2984e965259ab30da7fd13853191a2"
+  },
+  "pilot_summary": {
+    "variants": {
+      "baseline": {
+        "macro_work_nll": 4.048232123824986,
+        "macro_work_token_accuracy": 0.031117845430996476,
+        "token_weighted_nll_descriptive": 4.055490778658295,
+        "token_weighted_perplexity_descriptive": 57.71348059132915,
+        "token_weighted_accuracy_descriptive": 0.030081463675213676,
+        "per_seed_macro_work_nll": {
+          "17": 4.042048444874972,
+          "29": 4.0504280110159225,
+          "43": 4.052219915584065
+        }
+      },
+      "structure_bias": {
+        "macro_work_nll": 4.046662329703659,
+        "macro_work_token_accuracy": 0.031499652088844796,
+        "token_weighted_nll_descriptive": 4.053806796539947,
+        "token_weighted_perplexity_descriptive": 57.616373907932804,
+        "token_weighted_accuracy_descriptive": 0.03053774928774929,
+        "per_seed_macro_work_nll": {
+          "17": 4.040461856592187,
+          "29": 4.048762432632047,
+          "43": 4.05076269988674
+        }
+      }
+    },
+    "paired_comparison": {
+      "n_work_clusters": 15,
+      "n_tracks": 16,
+      "n_seeds": 3,
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "nll_delta": {
+        "estimate": -0.0015697941213281337,
+        "ci_95": [
+          -0.0020146878392146754,
+          -0.0011276905460217658
+        ],
+        "per_seed_estimates": {
+          "17": -0.0015865882827836408,
+          "29": -0.0016655783838760503,
+          "43": -0.0014572156973247097
+        },
+        "seed_delta_sample_std": 0.00010519165927471764,
+        "seed_delta_range": [
+          -0.0016655783838760503,
+          -0.0014572156973247097
+        ],
+        "per_work_seed_averaged_deltas": {
+          "1084fb3cb6bc491f45e860d578e4aa3c98679d949c4f6bd11edee8d1bf7cf2d3": -0.001517775934189558,
+          "17dde773eb2a5634c3463b4acf29f8d290209ccced4f64dc4aa4fdd4a7ea7dc5": -0.001473532644686711,
+          "1e108f15b785a57e04479bbaf80b950e836dd5b1123d976a389e06db8702f804": -0.0015750357526401377,
+          "54d8bdaefea1189f1632f466903d2e8ba5dc2543dd5fa740ff3365d34ec422a0": -0.00028330790034184855,
+          "73777fb0c678cf8c07bae61381474434e430aea42252b2190700ffd96ee5abf5": -0.0022066672487805286,
+          "a63c2988cee571341da7fbdb83b50bbaf97d6d495c1d6e598685d7ae981fd760": -0.0011024619452655315,
+          "a91cbdde4fc87ab5dbf9b0c34bc6b2b6a41b5c72b5e4b1b1b5339b5a486c2706": -0.002686489800301691,
+          "c291c0ed4d28a4c47a0e4c1adf7b7c827110956f9c48d3d5e383e0953cd20c1d": -0.0014189602419113119,
+          "d656d9c787633f7f6b808913cad379fda3de8b91275ef2006d322a71499ba512": -0.0011490037431940436,
+          "da7027e3150dc688cdd75cb403115087a8a959b0ccec80f62e5774414861be02": -0.00036556294394873845,
+          "db0f5aadda71b57ca1faf9505313d10ed7aa26a8d9129bb6734f64a37cebb034": -0.0003302847966552373,
+          "e23b89ec092fa4d2d7bcf04eb108cbc76fb62031d2a20695c0c7f901bee0e182": -0.0016269345069304109,
+          "f2894cbe261e3773ee14af538298d111347070164a057da01800dfe65a84d15c": -0.0016258611188580592,
+          "fb80b115d2f1f4242e5e3fb3aeb533f4ca167409e775be14e46c4b65ce6faabe": -0.0032757933562000594,
+          "fc500a1d3b437205934e2a0ef86d7de21c350153468ef1f35adf7a2777f7c5a5": -0.002909239886018137
+        }
+      },
+      "accuracy_delta": {
+        "estimate": 0.0003818066578483248,
+        "ci_95": [
+          5.454110174162314e-05,
+          0.0006575787794863314
+        ],
+        "per_seed_estimates": {
+          "17": 0.00010349495701058239,
+          "29": 0.0006271184689153445,
+          "43": 0.00041480654761904753
+        },
+        "seed_delta_sample_std": 0.0002633669305332942,
+        "seed_delta_range": [
+          0.00010349495701058239,
+          0.0006271184689153445
+        ],
+        "per_work_seed_averaged_deltas": {
+          "1084fb3cb6bc491f45e860d578e4aa3c98679d949c4f6bd11edee8d1bf7cf2d3": 0.0008138020833333334,
+          "17dde773eb2a5634c3463b4acf29f8d290209ccced4f64dc4aa4fdd4a7ea7dc5": 0.00028935185185185314,
+          "1e108f15b785a57e04479bbaf80b950e836dd5b1123d976a389e06db8702f804": 0.0001860119047619064,
+          "54d8bdaefea1189f1632f466903d2e8ba5dc2543dd5fa740ff3365d34ec422a0": -0.0009765625,
+          "73777fb0c678cf8c07bae61381474434e430aea42252b2190700ffd96ee5abf5": 0.0008138020833333334,
+          "a63c2988cee571341da7fbdb83b50bbaf97d6d495c1d6e598685d7ae981fd760": 0.0011393229166666667,
+          "a91cbdde4fc87ab5dbf9b0c34bc6b2b6a41b5c72b5e4b1b1b5339b5a486c2706": 0.00048828125,
+          "c291c0ed4d28a4c47a0e4c1adf7b7c827110956f9c48d3d5e383e0953cd20c1d": 0.0006510416666666666,
+          "d656d9c787633f7f6b808913cad379fda3de8b91275ef2006d322a71499ba512": 0.0003255208333333333,
+          "da7027e3150dc688cdd75cb403115087a8a959b0ccec80f62e5774414861be02": -0.0008680555555555547,
+          "db0f5aadda71b57ca1faf9505313d10ed7aa26a8d9129bb6734f64a37cebb034": 0.0002604166666666669,
+          "e23b89ec092fa4d2d7bcf04eb108cbc76fb62031d2a20695c0c7f901bee0e182": 0.0003255208333333333,
+          "f2894cbe261e3773ee14af538298d111347070164a057da01800dfe65a84d15c": 0.0006510416666666666,
+          "fb80b115d2f1f4242e5e3fb3aeb533f4ca167409e775be14e46c4b65ce6faabe": 0.00048828125,
+          "fc500a1d3b437205934e2a0ef86d7de21c350153468ef1f35adf7a2777f7c5a5": 0.0011393229166666667
+        }
+      }
+    }
+  },
+  "count_diagnostic": {
+    "unigram": {
+      "selected_alpha": 0.1,
+      "n_tracks": 16,
+      "n_work_clusters": 15,
+      "n_target_tokens": 29952,
+      "macro_work_nll": 4.041848883035852,
+      "macro_work_token_accuracy": 0.022842830274470902,
+      "token_weighted_nll_descriptive": 4.049564670477591,
+      "token_weighted_accuracy_descriptive": 0.021300747863247864
+    },
+    "bigram": {
+      "selected_alpha": 0.1,
+      "n_tracks": 16,
+      "n_work_clusters": 15,
+      "n_target_tokens": 29952,
+      "macro_work_nll": 3.8466851414106054,
+      "macro_work_token_accuracy": 0.06680731233465607,
+      "token_weighted_nll_descriptive": 3.8359544947035737,
+      "token_weighted_accuracy_descriptive": 0.06470352564102565
+    }
+  },
+  "interpretation_limits": [
+    "Every selected MIDI file has constant 4/4 and 500000 microseconds per quarter note; groups are fixed two-second bins, not score bars.",
+    "Neural paired interval is conditional on three trained seeds.",
+    "Count models added after neural pilot; no new significance claim.",
+    "Both neural seed averages have worse NLL than unigram; bigram has lower NLL and higher accuracy.",
+    "Same-information time-feature baseline, locality controls and complete mechanism study remain missing."
+  ],
+  "exposure_comparison": {
+    "count_fit_windows": 989,
+    "count_fit_pairs": 126592,
+    "neural_processed_target_tokens_per_seed": 409600,
+    "neural_distinct_windows_per_seed": {
+      "17": 953,
+      "29": 946,
+      "43": 951
+    },
+    "interpretation": "Same candidate pool and test positions, different exposure and compute; no architectural superiority inference."
+  }
+}

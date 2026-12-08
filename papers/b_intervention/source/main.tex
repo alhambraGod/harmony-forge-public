@@ -1,0 +1,166 @@
+\documentclass{article}
+\input{../../preamble}
+\title{Intervenable Multi-Track Music Generation with Shared Structural Conditions\\A Research Protocol}
+\providecommand{\AuthorDisclosure}{CRediT roles, funding, and competing interests remain unconfirmed.}
+\author{\PaperAuthor}
+\date{Protocol draft --- 4 November 2026 --- Not for submission}
+\begin{document}
+\maketitle
+\begin{abstract}
+Editing one musical part requires a successful intervention and a declared boundary on changes elsewhere. We propose a controlled study of whether shared structural conditioning improves an edited part's compatibility with its ensemble after exact copying, conditioning information, and sampling budgets are matched. The proposed model is a masked conditional flow over synchronized stem latents. We distinguish latent clamping from waveform preservation, specify a reproducible edit contract, and separate deterministic symbolic interventions from open-ended arrangement. The principal comparison is blinded preference against an equally clamped, equally informed baseline, subject to edit-compliance and preservation constraints. No multitrack training, intervention dataset, or listening study has been completed. The contribution under investigation is an identifiable benefit of cross-track conditioning; the protocol does not claim a new flow principle, a first stem generator, or an empirical improvement.
+\end{abstract}
+
+\section{Research question and contribution boundary}
+An output mixture can contain several instruments without exposing independently editable parts. Conversely, individually plausible stems can fail to form a coherent ensemble. The central question is: \emph{does shared structural conditioning improve a requested edit's musical fit after the mechanisms that guarantee preservation have been controlled?} A positive result must survive a baseline that receives the same original stems and structural information and copies the same protected waveform samples.
+
+We distinguish three falsifiable hypotheses. H1 predicts improved blinded edit-and-coherence preference over that baseline. H2 predicts an advantage beyond additional input information: the candidate must outperform a comparator receiving the same structural features through simple concatenation. H3 predicts that any advantage persists when instrument combinations or recording conditions differ from development data. A gain only over an uninformed baseline supports neither H2 nor the architectural claim; success only on synthetic examples does not support live-ensemble generalization.
+
+MusicGen established conditional generation over discrete audio codes~\cite{copet2024musicgen}. MusicGen-Stem addresses multiple stems and source editing~\cite{rouard2025musicgenstem}, and Stemphonic studies synchronized stem generation~\cite{wu2026stemphonic}. These are substantive nearest neighbors. Table~\ref{tab:neighbors} describes evaluation relationships, not a claim that those systems lack every feature not listed. Shared structure and masked editing may overlap with other inpainting systems; novelty remains unresolved.
+
+\begin{table}[t]
+\centering\small
+\caption{Nearest work and the comparison needed. A proposed distinction is not an established contribution.}
+\label{tab:neighbors}
+\begin{tabularx}{\linewidth}{@{}P{0.18\linewidth}YY@{}}
+\toprule
+System & Established focus relevant here & Required comparison or boundary \\
+\midrule
+MusicGen~\cite{copet2024musicgen} & Conditional music generation with discrete audio codes & Useful generation reference; a mixture-only interface is not automatically a stem-editing comparator. \\
+MusicGen-Stem~\cite{rouard2025musicgenstem} & Multistem generation and source editing & Evaluate matching edit requests with the same known stems and output contract. \\
+Stemphonic~\cite{wu2026stemphonic} & Flexible synchronized stem generation & Compare supported stem conditioning; disclose unsupported requests and pretraining differences. \\
+Masked flow candidate & Joint target generation conditioned on shared structure & Must beat same-copy and same-information controls; no advantage is currently demonstrated. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Task contract and observable information}
+Let $X\in\mathbb R^{K\times L}$ contain $K$ time-aligned mono track slots of $L$ waveform samples at a declared sample rate. Each slot is either an observed stem or an explicitly reserved, known-silent slot with $X_{k,:}=0$; a missing unknown stem is neither. The fixed capacity $K$ includes reserved slots. Stereo is a separate extension. A request $u$ specifies a target part, a time interval, an attribute, and allowed collateral changes. The binary waveform mask $W\in\{0,1\}^{K\times L}$ marks every sample permitted to change. The interface is
+\begin{equation}
+\operatorname{Edit}(X,u,W,c,\xi)\longrightarrow (\widehat X,\mathcal D),
+\end{equation}
+where $c$ contains permitted controls, $\xi$ fixes stochastic sampling, and $\mathcal D$ records feasibility, masks, solver settings, and failures. Input tensors, masks, and structure must share a documented time coordinate system.
+
+The initial instrument vocabulary will be fixed and published before the study. Missing stems, unknown instruments, inconsistent sample rates, and requests whose required context lies outside the allowed scope must produce explicit rejection records. Mixture-only input would add source-separation errors and is excluded from the first experiment. A global tempo change cannot be scored as a local invariant edit.
+
+Three edit families will be evaluated separately: instrument substitution with note content retained; local note or rhythm editing; and adding or removing a specified part. A symbolic edit with a unique rendered reference is distinct from an open-ended request such as adding an idiomatic bass line. Only the former supports reference reconstruction measures.
+
+Addition is limited to filling one explicitly reserved slot. Its condition records the known-silent input state, the requested output instrument, and the addition operation; $W$ enables the requested interval in that slot, including any allowed decay or boundary context. Protected samples in the slot remain zero, and existing stems are protected unless the request explicitly expands their masks. The codec encodes the zero waveform normally; its latent is not assumed to be zero. Requests without a reserved slot are rejected, so this interface does not dynamically increase $K$. Removal uses an existing slot and has a mandatory deterministic zero-output baseline within the declared mask; it cannot by itself demonstrate learned generation.
+
+In \emph{locked mode}, the final output copies protected waveform samples. In \emph{joint regeneration}, all stems may be decoded again and preservation is measured rather than guaranteed. The primary task uses locked mode; its preservation guarantee is an interface property shared by all primary comparators. A boundary crossfade changes samples and must be included in $W$, not hidden as post-processing outside the edit contract.
+
+\section{A concrete masked-flow candidate}
+\subsection{Latent representation and conditions}
+A fixed encoder $\mathcal E$ maps each stem to $Z^X\in\mathbb R^{K\times F\times d}$, and a fixed decoder $\mathcal D_c$ maps latents to waveforms. The codec, its receptive field, sample rate, frame hop, and checkpoint are design gates to resolve before data acquisition; no suitable codec is claimed to be implemented here. A latent mask $M\in\{0,1\}^{K\times F}$ is constructed from $W$ with any declared context halo. It broadcasts over $d$ channels. $M$ and $W$ are different objects and neither implies the other's preservation guarantee.
+
+Let $z=s_\phi(X,u,c)$ be a shared structural sequence. The initial version uses inference-available tempo-map coordinates, original note/onset estimates, and explicitly supplied harmony or score features. Uncertain estimates carry missingness/confidence masks. Edited-target notes or score features unavailable at inference are forbidden. An oracle-target condition is a separately labeled diagnostic upper bound. Structure extracted from the original input may itself be wrong for the requested edit; the request encoder must identify which structural fields are mutable.
+
+The velocity network has interface
+\begin{equation}
+v_\theta(H,t,Z^X,M,z,u,c)\in\mathbb R^{K\times F\times d}.
+\end{equation}
+A compact implementation embeds each track--frame cell using its noisy latent, original latent, mask, frame coordinate, instrument identifier, and flow time. Alternating within-track temporal attention and same-frame cross-track attention produce the velocity field. Shared structure is supplied through aligned features or cross-attention. These choices are testable architectural candidates, not established necessities. The same-information baseline concatenates the identical structural features without the candidate cross-track mechanism. The no-cross-track ablation retains parameters as closely as possible and reports any mismatch.
+
+For hidden width $d_h$, one such block costs $O(KF^2d_h+FK^2d_h+KF d_h^2)$ for temporal attention, same-frame cross-track attention, and projections/feed-forward layers. This omits any additional structure cross-attention and codec cost. The factorization restricts direct cross-track interactions to aligned frames within a block; it is not an assertion of lower measured cost or better quality than existing systems.
+
+For intuition, the locked latent conditional distribution can be written as
+\begin{equation}
+p(Z'_M\mid Z^X,u,M,c)
+=\int p_\phi(z\mid X,u,c)\,
+ p_\theta(Z'_M\mid Z^X,z,u,M,c)\,dz.
+\end{equation}
+No conditional independence between edited tracks is assumed. A deterministic structure extractor is the point-mass special case; the initial experiment does not require learning a stochastic structure posterior.
+
+\subsection{Training and sampling}
+Let $Z^Y$ encode an edited training target, $\epsilon$ be standard Gaussian noise, and $t\sim\mathcal U[0,1]$. Define
+\begin{align}
+H_t &= M\odot[(1-t)\epsilon+tZ^Y]+(1-M)\odot Z^X,\\
+\mathcal L_{\mathrm{FM}}
+&=\mathbb E\frac{\|M\odot[v_\theta(H_t,t,Z^X,M,z,u,c)
+ -(Z^Y-\epsilon)]\|_F^2}{d\max(1,\sum_{k,f}M_{kf})}.
+\end{align}
+An empty edit mask is a logged identity case and supplies no flow-training loss. The denominator counts latent scalar coordinates consistently. This is ordinary conditional flow matching adapted to an edit mask~\cite{lipman2023flowmatching}. Unknown targets cannot be replaced with pseudo-ground-truth without a separate study.
+
+\paragraph{Executable training procedure.}
+\begin{enumerate}
+\item Sample a composition, its original stem set, and a permitted intervention. Construct the request and masks from its public specification; keep the edited target in the supervised branch only.
+\item Encode original and edited stems using the frozen codec. Compute $z$ from $X,u,c$ and sample $t,\epsilon$ independently of the target label.
+\item Construct $H_t$, evaluate the masked velocity loss, and update the velocity network. Save data identifiers, mask coverage, conditioning provenance, and optimization state.
+\item Select configuration and stopping rule on validation works. Optional auxiliary losses require separate definitions and ablations; they are absent from the initial objective.
+\end{enumerate}
+
+\paragraph{Executable inference procedure.}
+Initialize $H_0=M\odot\epsilon+(1-M)\odot Z^X$. For $j=0,\ldots,J-1$, with $h=1/J$ and $t_j=jh$, compute
+\begin{align}
+\widetilde H_{j+1}&=H_j+hM\odot v_\theta(H_j,t_j,Z^X,M,z,u,c),\\
+H_{j+1}&=M\odot\widetilde H_{j+1}+(1-M)\odot Z^X.
+\end{align}
+Decode once and, in locked mode, return
+\begin{equation}
+\widehat X=W\odot\mathcal D_c(H_J)+(1-W)\odot X.
+\end{equation}
+Sampling seeds, $J$, duration, candidate count, crossfades, and gain handling must be identical across paired systems. A finite-step Euler trajectory is an approximation; solver-step sensitivity and codec reconstruction quality are required diagnostics before interpreting listening results. The implementation must validate finite input, latent, and decoded values and return a failure status for nonfinite outputs. Protected samples must be restored by indexed copy or conditional selection, not multiplication by zero, because $0\times\mathrm{NaN}$ is not zero.
+
+\subsection{Preservation is a boundary condition, not learned evidence}
+\paragraph{Design check.}
+For finite original and decoded waveforms, the splice above preserves every sample with $W_{k\ell}=0$ exactly, apart from file-format conversion. Latent clamping alone only guarantees this for decoder outputs whose dependency sets exclude all changed latent coordinates.
+
+\paragraph{Proof.}
+At a protected waveform coordinate the first splice term is zero and the second is the original sample. For latent-only decoding, let $\mathcal R_{k\ell}$ be the coordinates on which decoder sample $(k,\ell)$ depends. If $\mathcal R_{k\ell}\cap\operatorname{supp}(M)=\varnothing$, every decoder input used for that sample is unchanged, so its decoded value is unchanged. If the intersection is nonempty there is no general guarantee: a decoder that sums one protected latent and one edited latent changes that sample when the edited latent changes. Moreover, unchanged decoded values need not equal the original waveform because the codec may be lossy. This elementary interface check is not a novelty claim. $\square$
+
+Even an exact splice can create an audible seam or conflict with necessary accompaniment changes. Boundary quality and request feasibility remain empirical questions. Whole-stem edits avoid a temporal splice in the edited part but still require compatible ensemble dynamics.
+
+\section{Data construction and leakage controls}
+Slakh is a candidate source of rendered mixtures, stems, and aligned MIDI~\cite{manilow2019slakh}. Actual release, terms, hashes, instrument coverage, and partitions must be verified before use; no acquisition is asserted. A later licensed live-recording corpus is necessary to investigate recording generalization.
+
+A record contains composition and arrangement groups, source hashes, stem IDs, instrument labels, sample rate, tempo map, event annotations, rendering configuration, request, both masks, and permissions. All crops, alternate renders, transpositions, and edit pairs of a composition remain in one split. Duplicate source MIDI and near-identical arrangements are audited across official partitions before segmentation. Composer generalization is not inferred from a composition split.
+
+Controlled targets are rendered by deterministic symbolic operations: move a specified note, replace an instrument while preserving event content, or remove a part. For supervised addition pairs, an available source part is deliberately withheld from the input and replaced by a declared known-silent slot; the withheld waveform supplies the training target only. The slot-state label distinguishes this construction from an unobserved missing source. A request may supply the instrument and permitted musical controls, but withheld target notes or derived structure cannot leak into the input. The transformation creates both a request and an evaluation specification, but the target rendering and its derived features never enter model conditioning. Render seeds and instrument banks are grouped to prevent a shared synthetic artifact from serving as the label. Open-ended additions have no unique waveform reference and are tested separately. A held-out instrument-combination set is fixed before test inspection; rare or unsupported combinations are reported rather than silently removed.
+
+\section{Comparisons, endpoints, and failure conditions}
+Required systems are: a renderer or conditional generator with identical waveform copying; an independent-target generator receiving the same known stems; a joint generator without explicit structure; a same-information concatenation model; the proposed shared-structure model; and shuffled/corrupted-structure controls. Matching released interfaces of MusicGen-Stem and Stemphonic are included where feasible. Pretraining, data access, parameter counts, training updates, and inference cost are reported rather than falsely described as matched when they are not.
+
+The primary outcome is blinded pairwise preference on the combined question of requested-edit success and ensemble coherence. Each eligible comparison is recorded as candidate win, tie, baseline win, or unable to assess. A win indicator is 1, 0.5, or 0 for the first three outcomes; inability to assess is reported separately with its reason and a prespecified sensitivity analysis. The primary composition-level score averages predefined requests, model seeds, and eligible judgments within each work before averaging works. The principal null concerns no positive preference advantage over the same-copy, same-information comparator. An independent pilot must set a meaningful effect, uncertainty target, and sample size before a confirmatory study.
+
+Target compliance and non-target preservation are separate necessary constraints. A preference improvement with frequent ignored instructions fails H1. For deterministic edits, evaluate note/onset agreement, instrument identity using an independent detector and listeners, and protected-waveform equality after a declared export convention. Open-ended composition is not scored by exact reconstruction. Joint-regeneration variants report aligned signal deviation separately from musical preference. Seams, dropouts, unintended instrument energy, solver failures, and rejected requests are retained.
+
+Paired confidence intervals cluster by composition; crossed listener effects require a prespecified mixed model or composition-and-listener resampling. Repeated crops, edits, and stems are not independent works. Judges receive blinded, level-controlled audio in randomized order; the normalization policy must not conceal relative mix errors. Multiple confirmatory hypotheses form a frozen testing family. H2 fails when equal information or locality explains the advantage; H3 fails when the effect disappears under the declared held-out condition. A copying advantage is never a learned-generation contribution.
+
+\begin{table}[t]
+\centering\small
+\caption{Claim-to-evidence map. All empirical rows are pending.}
+\begin{tabularx}{\linewidth}{@{}P{0.23\linewidth}YY@{}}
+\toprule
+Proposed claim & Necessary evidence & What would defeat it \\
+\midrule
+Useful target editing & Paired blinded preference plus edit compliance & Ignored request or worse ensemble fit \\
+Value of shared structure & Same-information comparator and shuffle ablation & Gain explained by extra inputs or compute \\
+Preservation & Mask audit and exported-sample checks & Undeclared crossfade or codec spillover \\
+Transfer beyond rendering & Independent recording/combination test & Synthetic-only improvement \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Results status}
+No proposed training, multitrack benchmark, or listening study has been executed. There are no effect estimates, confidence intervals, or success rates. The repository's low-dimensional flow reference is not a multitrack audio model and supplies no evidence for H1--H3. This protocol is not an empirical results paper.
+
+\section{Limitations}
+The proposed system depends on aligned input stems, a limited instrument vocabulary, an unselected codec, and reliable enough structure extraction. Synthetic timbre bias, inconsistent part labels, unknown duplicate works, codec loss, and incomplete style coverage may dominate the proposed mechanism. Some edits require adapting protected parts; strict preservation then conflicts with musical intent and must be resolved by an explicit expanded scope. No universal tonal function or synchrony target is imposed across classical, jazz, pop, and other traditions. A feasible local edit does not establish long-form arrangement or composition competence.
+
+\section{Conclusion}
+The study is designed to determine whether shared structure contributes to controllable ensemble editing once copying and information advantages are removed. Its current result is a precise experiment and implementation contract, including a proof of what preservation does and does not guarantee. The empirical claim remains open. Successful execution requires a licensed corpus, a documented codec, matched baselines, an independent listener pilot, and all specified controls before a positive paper-level conclusion is warranted.
+
+\section*{Availability, ethics, and disclosures}
+This directory provides the method and analysis protocol only. A future artifact must contain manifests, intervention-generation code, conditioning schemas, model/configuration hashes, full sample lists including failures, and anonymized listening responses where consent allows. Dataset redistribution depends on actual source terms; availability is not asserted before acquisition.
+
+Listening participants require informed consent, declared compensation, and any institutional review applicable to the eventual study; no approval has yet been obtained or claimed here. OpenAI Codex assisted with protocol drafting and literature organization. \AuthorDisclosure{} Human investigators must validate the design and all eventual claims; AI is not an author or a source of experimental evidence.
+\paragraph{Code availability.}
+Project code repository: \url{https://github.com/alhambraGod/harmony-forge}.
+
+\clearpage
+\bibliographystyle{plainnat}
+\bibliography{../../references}
+\ifdefined\IncludeNeurIPSChecklist
+\clearpage
+\input{checklist}
+\fi
+\end{document}

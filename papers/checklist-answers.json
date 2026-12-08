@@ -1,0 +1,266 @@
+{
+  "a_structure": [
+    {
+      "answer": "Yes",
+      "justification": "The abstract and introduction distinguish established observations or design properties from untested capabilities."
+    },
+    {
+      "answer": "Yes",
+      "justification": "The dedicated Limitations section identifies representation, data, evaluation, and generalization boundaries."
+    },
+    {
+      "answer": "Yes",
+      "justification": "Stated design identities and correctness claims include assumptions and proofs; no general learning guarantee is asserted."
+    },
+    {
+      "answer": "Yes",
+      "justification": "The Experimental Design and Artifact Map specify causal inputs, data selection, training, endpoints, uncertainty, and local reproduction artifacts for all reported runs."
+    },
+    {
+      "answer": "No",
+      "justification": "Data are publicly obtainable from the official MAESTRO release, but this local code/checkpoint package has not been publicly released or assigned its final release license."
+    },
+    {
+      "answer": "Yes",
+      "justification": "The Experimental Design reports architecture, paired seeds, fixed optimizer settings, validation schedule, work exclusions, and fixed final-checkpoint evaluation."
+    },
+    {
+      "answer": "Yes",
+      "justification": "Results distinguish conditional work-bootstrap intervals, the prespecified four-contrast Bonferroni family, seed variation, and descriptive count comparisons."
+    },
+    {
+      "answer": "Yes",
+      "justification": "The results and run manifests record CPU hardware, thread limits, measured wall time and process memory scope. No GPU or large-model cost is inferred."
+    },
+    {
+      "answer": "NA",
+      "justification": "Responsible human authors and their review of the complete ethics requirements remain to be confirmed. No blanket certification is made by this draft."
+    },
+    {
+      "answer": "Yes",
+      "justification": "Broader Impacts discusses research accessibility, musical-domain bias, creators' rights, and limits on deploying the findings as a universal quality standard."
+    },
+    {
+      "answer": "NA",
+      "justification": "No high-risk trained model or scraped dataset is released with this working draft."
+    },
+    {
+      "answer": "No",
+      "justification": "MAESTRO v3 and its CC BY-NC-SA 4.0 terms are identified, and software versions are recorded. A complete public artifact license and attribution review remains unfinished."
+    },
+    {
+      "answer": "No",
+      "justification": "Local code, splits, models and raw metrics are documented, but the public release package and its final licensing have not been completed."
+    },
+    {
+      "answer": "NA",
+      "justification": "No crowdsourcing or human-participant study has been conducted. Future listener studies require documented instructions and compensation."
+    },
+    {
+      "answer": "NA",
+      "justification": "No human-participant research is reported as completed. Appropriate review and consent remain prerequisites for future studies."
+    },
+    {
+      "answer": "Yes",
+      "justification": "The disclosures identify OpenAI Codex assistance with research development and writing. Human investigators must verify and take responsibility for any submission."
+    }
+  ],
+  "b_intervention": [
+    {
+      "answer": "Yes",
+      "justification": "The abstract and introduction distinguish established observations or design properties from untested capabilities."
+    },
+    {
+      "answer": "Yes",
+      "justification": "The dedicated Limitations section identifies representation, data, evaluation, and generalization boundaries."
+    },
+    {
+      "answer": "Yes",
+      "justification": "Stated design identities and correctness claims include assumptions and proofs; no general learning guarantee is asserted."
+    },
+    {
+      "answer": "NA",
+      "justification": "The proposed application experiments have not been executed. The method and protocol are not presented as empirical validation."
+    },
+    {
+      "answer": "No",
+      "justification": "This is a local working package. There is no public implementation, data release, or trained model for the proposed application."
+    },
+    {
+      "answer": "NA",
+      "justification": "No completed application training or test results are claimed. The planned design is separated from observed evidence."
+    },
+    {
+      "answer": "NA",
+      "justification": "No empirical application result or significance claim is reported. The protocol specifies how uncertainty must be analyzed."
+    },
+    {
+      "answer": "NA",
+      "justification": "The proposed application training has not been run, so its compute consumption cannot be reported as measured."
+    },
+    {
+      "answer": "NA",
+      "justification": "Responsible human authors and their review of the complete ethics requirements remain to be confirmed. No blanket certification is made by this draft."
+    },
+    {
+      "answer": "No",
+      "justification": "The draft discusses selected application risks and use boundaries, but a full deployment-impact assessment is not complete."
+    },
+    {
+      "answer": "NA",
+      "justification": "No high-risk trained model or scraped dataset is released with this working draft."
+    },
+    {
+      "answer": "NA",
+      "justification": "Candidate datasets and models are cited as proposed inputs, not represented as acquired experimental assets. Their terms must be verified before use."
+    },
+    {
+      "answer": "NA",
+      "justification": "The current contribution is a method/protocol document, with no released new dataset or application model."
+    },
+    {
+      "answer": "NA",
+      "justification": "No crowdsourcing or human-participant study has been conducted. Future listener studies require documented instructions and compensation."
+    },
+    {
+      "answer": "NA",
+      "justification": "No human-participant research is reported as completed. Appropriate review and consent remain prerequisites for future studies."
+    },
+    {
+      "answer": "Yes",
+      "justification": "The disclosures identify OpenAI Codex assistance with research development and writing. Human investigators must verify and take responsibility for any submission."
+    }
+  ],
+  "c_singability": [
+    {
+      "answer": "Yes",
+      "justification": "The abstract and introduction distinguish established observations or design properties from untested capabilities."
+    },
+    {
+      "answer": "Yes",
+      "justification": "The dedicated Limitations section identifies representation, data, evaluation, and generalization boundaries."
+    },
+    {
+      "answer": "Yes",
+      "justification": "Stated design identities and correctness claims include assumptions and proofs; no general learning guarantee is asserted."
+    },
+    {
+      "answer": "NA",
+      "justification": "The proposed application experiments have not been executed. The method and protocol are not presented as empirical validation."
+    },
+    {
+      "answer": "No",
+      "justification": "This is a local working package. There is no public implementation, data release, or trained model for the proposed application."
+    },
+    {
+      "answer": "NA",
+      "justification": "No completed application training or test results are claimed. The planned design is separated from observed evidence."
+    },
+    {
+      "answer": "NA",
+      "justification": "No empirical application result or significance claim is reported. The protocol specifies how uncertainty must be analyzed."
+    },
+    {
+      "answer": "NA",
+      "justification": "The proposed application training has not been run, so its compute consumption cannot be reported as measured."
+    },
+    {
+      "answer": "NA",
+      "justification": "Responsible human authors and their review of the complete ethics requirements remain to be confirmed. No blanket certification is made by this draft."
+    },
+    {
+      "answer": "No",
+      "justification": "The draft discusses selected application risks and use boundaries, but a full deployment-impact assessment is not complete."
+    },
+    {
+      "answer": "NA",
+      "justification": "No high-risk trained model or scraped dataset is released with this working draft."
+    },
+    {
+      "answer": "NA",
+      "justification": "Candidate datasets and models are cited as proposed inputs, not represented as acquired experimental assets. Their terms must be verified before use."
+    },
+    {
+      "answer": "NA",
+      "justification": "The current contribution is a method/protocol document, with no released new dataset or application model."
+    },
+    {
+      "answer": "NA",
+      "justification": "No crowdsourcing or human-participant study has been conducted. Future listener studies require documented instructions and compensation."
+    },
+    {
+      "answer": "NA",
+      "justification": "No human-participant research is reported as completed. Appropriate review and consent remain prerequisites for future studies."
+    },
+    {
+      "answer": "Yes",
+      "justification": "The disclosures identify OpenAI Codex assistance with research development and writing. Human investigators must verify and take responsibility for any submission."
+    }
+  ],
+  "d_grounded_critic": [
+    {
+      "answer": "Yes",
+      "justification": "The abstract and introduction distinguish established observations or design properties from untested capabilities."
+    },
+    {
+      "answer": "Yes",
+      "justification": "The dedicated Limitations section identifies representation, data, evaluation, and generalization boundaries."
+    },
+    {
+      "answer": "NA",
+      "justification": "The manuscript defines decision and evaluation quantities but does not claim a new theorem or distribution-free guarantee."
+    },
+    {
+      "answer": "NA",
+      "justification": "The proposed application experiments have not been executed. The method and protocol are not presented as empirical validation."
+    },
+    {
+      "answer": "No",
+      "justification": "This is a local working package. There is no public implementation, data release, or trained model for the proposed application."
+    },
+    {
+      "answer": "NA",
+      "justification": "No completed application training or test results are claimed. The planned design is separated from observed evidence."
+    },
+    {
+      "answer": "NA",
+      "justification": "No empirical application result or significance claim is reported. The protocol specifies how uncertainty must be analyzed."
+    },
+    {
+      "answer": "NA",
+      "justification": "The proposed application training has not been run, so its compute consumption cannot be reported as measured."
+    },
+    {
+      "answer": "NA",
+      "justification": "Responsible human authors and their review of the complete ethics requirements remain to be confirmed. No blanket certification is made by this draft."
+    },
+    {
+      "answer": "No",
+      "justification": "The draft discusses selected application risks and use boundaries, but a full deployment-impact assessment is not complete."
+    },
+    {
+      "answer": "NA",
+      "justification": "No high-risk trained model or scraped dataset is released with this working draft."
+    },
+    {
+      "answer": "NA",
+      "justification": "Candidate datasets and models are cited as proposed inputs, not represented as acquired experimental assets. Their terms must be verified before use."
+    },
+    {
+      "answer": "NA",
+      "justification": "The current contribution is a method/protocol document, with no released new dataset or application model."
+    },
+    {
+      "answer": "NA",
+      "justification": "No crowdsourcing or human-participant study has been conducted. Future listener studies require documented instructions and compensation."
+    },
+    {
+      "answer": "NA",
+      "justification": "No human-participant research is reported as completed. Appropriate review and consent remain prerequisites for future studies."
+    },
+    {
+      "answer": "Yes",
+      "justification": "The disclosures identify OpenAI Codex assistance with research development and writing. Human investigators must verify and take responsibility for any submission."
+    }
+  ]
+}

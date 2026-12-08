@@ -1,0 +1,21 @@
+% Shared packages; the official venue style is not modified.
+\PassOptionsToPackage{numbers,sort&compress}{natbib}
+\usepackage[preprint]{neurips_2026}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tabularx,graphicx,url,xcolor}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\urlstyle{same}
+
+% One centered byline for both manuscript editions.
+\providecommand{\PaperAuthor}{%
+  \begin{tabular}{@{}c@{}}
+    \textbf{Xuhua Zhang}$^{1,2}$\\[2.8pt]
+    \smash{$^{1}$}\textbf{Zhongguancun Academy, Beijing, China}\\
+    \smash{$^{2}$}\textbf{Zhongguancun Institute of Artificial Intelligence}\\[2.3pt]
+    {\small\normalfont\fontfamily{cmtt}\selectfont
+      \href{mailto:zhangxuhua@zgci.ac.cn}{zhangxuhua@zgci.ac.cn}}
+  \end{tabular}%
+}

@@ -1,0 +1,174 @@
+\documentclass{article}
+\input{../../preamble}
+\title{Temporal Grouping as a Locality Prior in Causal Music Models}
+\providecommand{\AuthorDisclosure}{Author contributions, funding, conflicts, and release licensing remain to be verified by responsible investigators.}
+\author{\PaperAuthor}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Grouping musical events before applying attention is often motivated by structure, but a gain may instead reflect a generic preference for temporally nearby events. We examine this distinction for causal pitch prediction. An exact decomposition shows that a constant within-group logit bias changes only the probability mass allocated to the group: it leaves relative attention within each partition unchanged. A second identity relates a randomly shifted fixed-width grid to a triangular temporal-locality kernel. We test the resulting alternatives on publicly available MAESTRO MIDI with paired initializations, preserved work-level splits, and explicit information boundaries. An initial 200-update experiment yielded a small NLL difference while remaining weaker than a bigram model. A subsequent five-condition, 2,000-update study uses previously unevaluated test works and controls for group-feature inputs, token locality, and grid origin. The group bias improves NLL over flat and group-feature controls, but token locality and a shifted grid both outperform the original grouping. These outcomes are consistent with generic locality and phase sensitivity; they do not uniquely identify a musical-structure mechanism. These analyses concern fixed temporal grouping in a small pitch model; they do not establish score-level structure, listening quality, or a music foundation model. This is a working research draft, not a validated conference submission.
+\end{abstract}
+
+\section{Introduction}
+A music foundation model needs representations that support decisions at different time scales: note transitions, rhythmic patterns, phrases, and large-scale form. An architectural label such as ``structural attention'' does not establish that any of these abstractions has been learned. The central experimental question is which information a structural mechanism receives, what transformation it performs, and whether its advantage survives alternatives that encode the same information or a simpler locality prior.
+
+Consider a constant additive attention bias for notes assigned to the same group. This mechanism is easy to implement and can appear to improve a causal model. However, a grouping derived from file timestamps may have no correspondence to musical meter. Moreover, a pitch-only baseline does not receive the timing information used by the intervention. A comparison between these two conditions therefore confounds the form of attention modulation with access to an additional input.
+
+We study this problem in a deliberately restricted setting. Our contribution is a mechanistic audit of fixed temporal grouping: an exact attention-mass decomposition, a phase-averaging identity, and controlled prediction experiments with traceable artifacts. The identities are elementary properties of softmax and interval partitions, not claims of a new general learning theorem. Their value here is to specify what a grouping intervention can and cannot explain, and to motivate falsifying controls. The empirical investigation is post-pilot and exploratory. It is not a retrospective preregistration, and its negative or positive outcomes cannot establish superiority for music generation as a whole.
+
+The initial pilot and its later count-model diagnostic are retained rather than replaced by a more favorable training run. This separates an undertrained neural baseline from the subsequent mechanism question. Increasing training budget is a change of experimental setting, not a correction to the original result.
+
+\section{Related work and comparison boundary}
+Music Transformer introduced efficient relative attention for expressive symbolic music modeling~\cite{huang2018musictransformer}. Museformer explicitly combined fine- and coarse-grained attention over musical bars~\cite{yu2022museformer}. Their tasks and representations are richer than the serialized pitch problem studied here. They motivate structural modeling but do not license a claim that arbitrary wall-clock intervals represent musical bars.
+
+Recent work explores hierarchical symbolic representations and symbolic supervision of audio models~\cite{hawley2026midiraejepa,yu2026midirepa}. MusicGen models conditional generation over audio-code sequences~\cite{copet2024musicgen}. The present study neither implements these systems nor compares their published scores across incompatible tasks. Table~\ref{tab:positioning} identifies the narrower question addressed by the present design.
+
+\begin{table}[t]
+\caption{Methodological positioning. This is a task comparison, not a performance ranking.}
+\label{tab:positioning}
+\centering\small
+\begin{tabularx}{\linewidth}{lYY}
+\toprule
+Approach & Structural information & Relationship to this study\\
+\midrule
+Music Transformer & Relative event positions & Establishes relative attention as prior art.\\
+Museformer & Musical bar organization & Requires meaningful bar representation; not replicated here.\\
+Representation alignment & Symbolic or hierarchical training signals & Studies objectives beyond a fixed logit bias.\\
+Current study & Observed timestamp groups & Tests locality, origin sensitivity, and additional-input explanations.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Causal task and temporal groups}
+\label{sec:task}
+A performance is serialized as note-on pitches $p_1,\ldots,p_T$ with onset times $t_1,\ldots,t_T$. Notes with equal onset are ordered deterministically by pitch. At position $i$, the model predicts $p_{i+1}$ using observed inputs only. The target onset $t_{i+1}$, its group, duration, harmony, and future notes are unavailable to every condition. The task includes prediction within serialized simultaneous-note sets; it is not monophonic melody modeling.
+
+The representation omits durations, dynamics, pedal, voice identity, lyrics, and audio. For width $w>0$, fixed-width groups are $g_i^{(\delta)}=\lfloor(t_i+\delta)/w\rfloor$. The pilot's constant 4/4 and 500000-microsecond-per-quarter MIDI metadata make its tick grouping equivalent to $w=2$ seconds. This is a nominal time grid, not verified score meter. The controlled study records and checks the metadata used to obtain its groups. No manually aligned score boundaries are supplied.
+
+A pre-normalized Transformer with learned token and absolute position embeddings predicts a 130-way output: 128 pitches plus reserved BOS/PAD. Actual evaluation targets are pitch tokens. The study uses complete 128-target windows without padding. A strict causal mask excludes keys $j>i$ in all conditions. Finite temporal or locality biases cannot remove this mask.
+
+\section{What a constant group bias changes}
+\label{sec:mechanism}
+For a head and a fixed query, suppress the query index and let $a_j=\exp(s_j)/\sum_k\exp(s_k)$ be attention over visible keys. Let $G$ denote visible keys in the query's group and let $m=\sum_{j\in G}a_j$. Adding $\beta\mathbb{1}[j\in G]$ to the logits gives group mass
+\begin{equation}
+ m_\beta=\frac{e^\beta m}{1-m+e^\beta m}
+ =\sigma\bigl(\operatorname{logit}(m)+\beta\bigr),\qquad 0<m<1.
+\label{eq:mass}
+\end{equation}
+Thus the bias changes the odds of attending inside the group by exactly $e^\beta$. Within-group and outside-group relative weights remain unchanged. If all visible keys share the same group, the bias is an additive constant and has no effect.
+
+For nonempty partitions with $0<m<1$, let $\mu_G$ and $\mu_{\bar G}$ be the baseline weighted means of values in each partition. The attention-output change is exactly
+\begin{equation}
+ o_\beta-o_0=(m_\beta-m)(\mu_G-\mu_{\bar G}).
+\label{eq:output}
+\end{equation}
+When all value vectors have norm at most $V$, this implies
+\begin{equation}
+ \|o_\beta-o_0\|\leq 2V\tanh(|\beta|/4).
+\label{eq:bound}
+\end{equation}
+The bound concerns one attention aggregation with fixed logits and values. It is not a bound on a trained multilayer network, its loss, or musical quality. A bias can have little effect when the baseline mass is saturated or when the two partition means are similar. The derivative $\partial o_\beta/\partial\beta=m_\beta(1-m_\beta)(\mu_G-\mu_{\bar G})$ makes both conditions explicit.
+
+There is a complementary locality interpretation. For fixed timestamps and a uniformly random grid phase $\delta\sim\mathrm{Uniform}[0,w)$,
+\begin{equation}
+ \mathbb E_\delta\mathbb{1}[g_i^{(\delta)}=g_j^{(\delta)}]
+ =\bigl(1-|t_i-t_j|/w\bigr)_+.
+\label{eq:phase}
+\end{equation}
+A phase-averaged \emph{logit bias} is therefore a triangular temporal kernel. Averaging attention distributions after softmax is generally different; Equation~\ref{eq:phase} does not interchange expectation and softmax. This observation motivates a shifted-origin control and a simple locality comparator, not an assertion that their trained networks are equivalent. Full derivations appear in Appendix~\ref{app:proofs}.
+
+\section{Experimental design}
+\label{sec:experiments}
+\subsection{Development history and data}
+The official MAESTRO v3 MIDI release~\cite{hawthorne2019maestro} supplies performances and official splits. Normalized composer--title keys and exact MIDI hashes are checked across splits, and conflicting records are excluded before window selection. This process does not detect every title alias or near duplicate, and it does not create a composer-held-out benchmark.
+
+The original pilot selected 64 training performances from 58 normalized works, 16 validation performances from 15 works, and 16 test performances from 15 works. Training/validation/test contain 989/240/234 windows. Each performance contributes at most 16 windows, selected uniformly from eligible starts at stride 128. A later unigram/bigram diagnosis used the same candidate training pool and evaluation positions.
+
+The new controlled study retains the training and validation pools and selects 32 performances from 32 previously unevaluated official-test work groups. It excludes the work IDs and exact hashes of test records used by the original pilot and functionality smoke. It was designed after inspecting the initial pilot, so the development process is exploratory. New held-out works reduce direct reuse of the previous test set; they do not turn the entire study into an independent preregistered confirmation. The selection rule, configuration, code hashes, and analysis procedure are stored before final test evaluation.
+
+\subsection{Five controls and matched training}
+All neural conditions use the same 133250 learned parameters: width 64, four heads, two layers, maximum position 256, and dropout zero. Initial parameters and minibatch indices are paired by seeds 17, 29, and 43. Every condition receives 2000 AdamW updates with batch 16, learning rate $3\times10^{-4}$, weight decay 0.01, and gradient-norm limit 1. Each run processes 4096000 target tokens, including repeated windows. Validation is recorded at updates 200, 1000, and 2000; the final 2000-update checkpoint is used for test, without selecting a favorable checkpoint or seed.
+
+The controls are: a flat pitch Transformer; the original within-group logit bias with $\beta=1$; fixed sinusoidal encoding of observed group IDs relative to the first input group; a $+1$ attention bias for the current token and up to 15 preceding keys; and a group-bias model with grid origin shifted by one second. Exact conventions, including the locality endpoint and encoding formula, are specified by the frozen configuration and source. The group-feature condition uses the same available historical group metadata through a different encoding; it is not asserted to be an information-theoretically sufficient or equivalent representation. The token-locality control has no timestamp input. A phase shift requires original timestamps and is never reconstructed from already rounded group IDs.
+
+For the input-feature control, let $r_i=g_i-g_1$ within each visible window. At width $d=64$, the added unit-scale feature has coordinates $e_{i,2k}=\sin(r_i10000^{-2k/d})$ and $e_{i,2k+1}=\cos(r_i10000^{-2k/d})$, $k=0,\ldots,31$. The shifted control uses $\lfloor(t_i-1)/2\rfloor$ with seconds as units, equivalent to $\delta=-1$ in the group definition; it is computed from original integer onset ticks.
+
+The five conditions have identical learned parameter counts and optimizer-update budgets, but do not have identical floating-point operation counts. Locality and group masks can have different preparation costs. They all retain dense quadratic attention, so no efficiency improvement is claimed. Count baselines fit all training-window pairs once, choose smoothing $\alpha\in\{0.01,0.1,1\}$ using validation work-macro NLL, and are evaluated once after selection. Count/neural comparisons are descriptive and do not imply matched compute or identical training exposure.
+
+\subsection{Endpoints and uncertainty}
+For a performance, NLL is the mean natural-log loss per prediction. We average performances within work, then works equally, then neural seeds. Accuracy is secondary. No listening, originality, duration-generation, instrument, or lyric score is inferred from these endpoints.
+
+Within each work, neural differences are paired and averaged over seeds before resampling work clusters. The four fixed NLL contrasts are group bias minus flat, group-input encoding, token locality, and shifted-grid bias. The analysis uses 10000 shared work-bootstrap draws (NumPy generator seed 20261104) and percentile intervals at quantiles 0.00625 and 0.99375 for each contrast (98.75\% individually, Bonferroni-adjusted nominal familywise 95\% with approximate bootstrap coverage). Unadjusted 95\% intervals are also retained. These intervals condition on the three trained seeds and the selected dataset. Seed-specific differences are shown separately. Token counts are not treated as independent statistical sample sizes. The completed analysis file specifies the bootstrap method and family; results will not be reclassified after observing which comparison is favorable.
+
+\section{Results}
+\label{sec:results}
+\subsection{The initial result required stronger controls}
+After 200 updates, the flat and group-biased pilot models achieved test work-macro NLL 4.048232 and 4.046662. Their paired difference was $-0.001569794$, with a conditional 95\% work-bootstrap interval $[-0.002014688,-0.001127691]$. This is a roughly 0.039\% relative reduction, not evidence of practical musical improvement. Accuracy was 3.1118\% and 3.1500\%, respectively.
+
+The subsequent bigram model obtained NLL 3.846685 and accuracy 6.6807\%; even the unigram had slightly lower NLL, 4.041849. That diagnosis was added after inspecting the pilot. It shows that the particular short-training neural solutions were weak, not that Transformers intrinsically underperform bigrams. The count models saw all 989 candidate training windows once; the neural seeds sampled 953/946/951 distinct windows with replacement over 200 updates. Neither the original experiment nor its later diagnostic is suppressed by the new study.
+
+\input{generated/controlled_results}
+
+\section{Implications for music-model design}
+A grouping mechanism should be justified by the information it contributes and by the musical abstraction its labels represent. Equation~\ref{eq:mass} describes a partition-mass gate. Equation~\ref{eq:phase} explains why fixed timestamp groups can act as a locality prior even without meaningful bar labels. Neither property creates phrase planning or hierarchical latent variables.
+
+For a larger music model, these observations imply three concrete requirements. The baseline must receive comparable timing information when a claim concerns the form of structural conditioning. Group origin and width must be treated as modeling choices rather than score truth. Finally, predictive experiments must be complemented by tasks that actually require the claimed musical abstraction, such as form consistency under motif transformations or score-aligned rhythmic control. Increasing parameter count cannot resolve an unidentified causal explanation in a small experiment.
+
+\section{Limitations}
+The study has one piano dataset, a narrow pitch-only representation, a small model, and three paired seeds. Arbitrary timestamp grids cannot establish metric or phrase structure. Simultaneous-note ordering changes the conditional prediction problem. Normalized work keys may miss aliases and related arrangements. The control family tests selected alternatives, not every time representation or attention mechanism. Learning-curve observations span the chosen budget and do not establish a universal convergence rate.
+
+New test works remain within the same dataset and musical domain. Conditional work-bootstrap intervals do not cover full training randomness, latent composer dependence, or design selection after the pilot. There is no expert listening, audio generation, learned rhythm, instrument synthesis, or unified music understanding. Existing MIDI samples use a training prefix followed by sampled pitches rendered on a manually fixed quarter-note grid, 120 BPM, and GM program 0. They are mechanical demonstrations, not music-quality evidence.
+
+\section{Conclusion}
+A constant same-group attention bias can be characterized precisely as a change in partition probability mass, and arbitrary fixed-width groups have an explicit connection to temporal locality. The extended experiment shows that the original grouping outperforms a flat model but is surpassed by token locality and a shifted grid on previously unevaluated works. These results are consistent with a useful locality prior and grid sensitivity, while leaving the full mechanism and wider musical value unresolved. The present contribution is an auditable analysis of a structural-design choice. Establishing a broadly useful music-model method requires richer representations, musically validated structure, additional domains, and independent confirmation.
+
+\section*{Broader impacts and disclosures}
+The potential benefit of this analysis is avoiding unsupported architecture and compute commitments in music research. Its narrow piano setting may overrepresent Western art-music conventions and should not define a universal standard for musical quality. A future generative system would also require work-level memorization analysis and clear treatment of creators' rights. No public model service, voice imitation system, or human-subject study is introduced here.
+
+MAESTRO v3 is used under its CC BY-NC-SA 4.0 research terms; no commercial permission or dataset redistribution is implied. Code, configurations, and raw aggregates are local artifacts, not an asserted public release. \AuthorDisclosure{} OpenAI Codex assisted with research design, implementation, analysis, and writing. The computational measurements come from executed scripts; generated prose is not evidence, and human verification remains necessary before submission.
+
+\paragraph{Code availability.}
+Project code repository: \url{https://github.com/alhambraGod/harmony-forge}.
+
+\clearpage
+\bibliographystyle{plainnat}
+\bibliography{../../references}
+\appendix
+\section{Derivations and numerical checks}
+\label{app:proofs}
+\paragraph{Partition mass.}
+Let $Z_G=\sum_{j\in G}e^{s_j}$ and $Z_{\bar G}=\sum_{j\notin G}e^{s_j}$. Finite visible logits imply positive sums for nonempty partitions. The new normalizer is $e^\beta Z_G+Z_{\bar G}$. Dividing its group contribution by $Z_G+Z_{\bar G}$ yields Equation~\ref{eq:mass}. For two keys in the same partition the factor $e^\beta$ cancels, so their relative weights are unchanged. Consequently $o_\beta=m_\beta\mu_G+(1-m_\beta)\mu_{\bar G}$; subtraction proves Equation~\ref{eq:output}. Empty or full groups leave attention unchanged and are handled directly without evaluating log-odds at the endpoints.
+
+\paragraph{Sharp mass-change bound.}
+For $q=e^\beta\geq1$, $m_\beta-m=(q-1)m(1-m)/(1+(q-1)m)$. Differentiation on $m\in(0,1)$ gives a maximum at $m=1/(1+\sqrt q)$, with value $(\sqrt q-1)/(\sqrt q+1)=\tanh(\beta/4)$. The endpoint values are zero. Negative $\beta$ follows by exchanging the two partitions. Since the norm of a convex combination of vectors of norm at most $V$ is at most $V$, the triangle inequality gives $\|\mu_G-\mu_{\bar G}\|\leq2V$, proving Equation~\ref{eq:bound}. Equality can be approached with antipodal values and the maximizing partition mass.
+
+\paragraph{Random-phase identity.}
+Assume without loss of generality that $t_j\geq t_i$ and write $d=t_j-t_i$. If $d\geq w$, two times cannot lie in the same half-open width-$w$ interval except at measure-zero boundary conventions, and the probability is zero. If $0\leq d<w$, $(t_i+\delta)\bmod w$ is uniform on $[0,w)$. The times share a cell precisely when this remainder is less than $w-d$, an interval of measure $w-d$. Dividing by $w$ proves Equation~\ref{eq:phase}. The argument requires phase uniformity and fixed timestamps; it does not assume musical rhythm or a generative model.
+
+\paragraph{Sanity checks.}
+The script \path{scripts/check_attention_identities.py} tests the identities on 10000 random finite attention problems and 40 timestamp cases with 100000 phase-grid points each. The maximum mass-identity discrepancy is below $8\times10^{-14}$ and the maximum vector-identity discrepancy is below $6\times10^{-14}$ in float64. No tested case violates the stated bound. These checks supplement the proofs and do not establish empirical music-model performance.
+
+\input{generated/controlled_appendix}
+
+\section{Artifact map and reproduction}
+The original pilot is \path{results/pilot/maestro_pilot_20261104}; its later count diagnosis is \path{results/diagnostics/count_baselines_20261104}. Both retain raw per-performance aggregates, configurations, source hashes, and manifests. The controlled-study directory is supplied with its results. From the repository root, after acquiring MAESTRO and installing \path{requirements-lock.txt}, run:
+\begin{quote}
+\begin{verbatim}
+.venv/bin/python scripts/run_controlled_study.py \
+  --run-name temporal_controls_replication
+\end{verbatim}
+\end{quote}
+The command uses \path{configs/controlled_study.json}; new run names prevent overwriting the preserved evidence. Regenerate tables and the figure with:
+\begin{quote}
+\begin{verbatim}
+.venv/bin/python scripts/report_controlled_study.py
+\end{verbatim}
+\end{quote}
+Checkpoints and dataset binaries remain local and require a separate, licensed release plan before public sharing. All comparisons must retain the recorded work grouping and prediction positions. Replacing them with independent token-level uncertainty would change the estimand.
+
+\ifdefined\IncludeNeurIPSChecklist
+\clearpage
+\input{checklist}
+\fi
+\end{document}

@@ -1,0 +1,126 @@
+{
+  "diagnostic_status": "Added after the original neural pilot; not an originally fixed comparison",
+  "source_pilot_run": "results/pilot/maestro_pilot_20261104",
+  "same_dataset_manifest": true,
+  "selected_alpha": {
+    "unigram": 0.1,
+    "bigram": 0.1
+  },
+  "test_metrics": {
+    "unigram": {
+      "selected_alpha": 0.1,
+      "n_tracks": 16,
+      "n_work_clusters": 15,
+      "n_target_tokens": 29952,
+      "macro_work_nll": 4.041848883035852,
+      "macro_work_token_accuracy": 0.022842830274470902,
+      "token_weighted_nll_descriptive": 4.049564670477591,
+      "token_weighted_accuracy_descriptive": 0.021300747863247864
+    },
+    "bigram": {
+      "selected_alpha": 0.1,
+      "n_tracks": 16,
+      "n_work_clusters": 15,
+      "n_target_tokens": 29952,
+      "macro_work_nll": 3.8466851414106054,
+      "macro_work_token_accuracy": 0.06680731233465607,
+      "token_weighted_nll_descriptive": 3.8359544947035737,
+      "token_weighted_accuracy_descriptive": 0.06470352564102565
+    }
+  },
+  "neural_pilot_test_seed_averages_descriptive": {
+    "baseline": {
+      "macro_work_nll": 4.048232123824986,
+      "macro_work_token_accuracy": 0.031117845430996476,
+      "token_weighted_nll_descriptive": 4.055490778658295,
+      "token_weighted_perplexity_descriptive": 57.71348059132915,
+      "token_weighted_accuracy_descriptive": 0.030081463675213676,
+      "per_seed_macro_work_nll": {
+        "17": 4.042048444874972,
+        "29": 4.0504280110159225,
+        "43": 4.052219915584065
+      }
+    },
+    "structure_bias": {
+      "macro_work_nll": 4.046662329703659,
+      "macro_work_token_accuracy": 0.031499652088844796,
+      "token_weighted_nll_descriptive": 4.053806796539947,
+      "token_weighted_perplexity_descriptive": 57.616373907932804,
+      "token_weighted_accuracy_descriptive": 0.03053774928774929,
+      "per_seed_macro_work_nll": {
+        "17": 4.040461856592187,
+        "29": 4.048762432632047,
+        "43": 4.05076269988674
+      }
+    }
+  },
+  "individual_model_test_comparison_descriptive": [
+    {
+      "model": "unigram",
+      "training_seed": "not_applicable",
+      "alpha": 0.1,
+      "macro_work_nll": 4.041848883035852,
+      "macro_work_token_accuracy": 0.022842830274470902
+    },
+    {
+      "model": "bigram",
+      "training_seed": "not_applicable",
+      "alpha": 0.1,
+      "macro_work_nll": 3.8466851414106054,
+      "macro_work_token_accuracy": 0.06680731233465607
+    },
+    {
+      "model": "neural_baseline",
+      "training_seed": 17,
+      "alpha": "not_applicable",
+      "macro_work_nll": 4.042048444874971,
+      "macro_work_token_accuracy": 0.030271112351190475
+    },
+    {
+      "model": "neural_baseline",
+      "training_seed": 29,
+      "alpha": "not_applicable",
+      "macro_work_nll": 4.0504280110159225,
+      "macro_work_token_accuracy": 0.030227967923280422
+    },
+    {
+      "model": "neural_baseline",
+      "training_seed": 43,
+      "alpha": "not_applicable",
+      "macro_work_nll": 4.052219915584065,
+      "macro_work_token_accuracy": 0.03285445601851852
+    },
+    {
+      "model": "neural_structure_bias",
+      "training_seed": 17,
+      "alpha": "not_applicable",
+      "macro_work_nll": 4.040461856592188,
+      "macro_work_token_accuracy": 0.03037460730820106
+    },
+    {
+      "model": "neural_structure_bias",
+      "training_seed": 29,
+      "alpha": "not_applicable",
+      "macro_work_nll": 4.048762432632047,
+      "macro_work_token_accuracy": 0.030855086392195766
+    },
+    {
+      "model": "neural_structure_bias",
+      "training_seed": 43,
+      "alpha": "not_applicable",
+      "macro_work_nll": 4.05076269988674,
+      "macro_work_token_accuracy": 0.03326926256613757
+    }
+  ],
+  "test_evaluations_per_count_model": 1,
+  "hyperparameter_selection_split": "val",
+  "inference_scope": "Descriptive follow-up diagnosis only; no new significance tests or uncertainty claims.",
+  "limitations": [
+    "This diagnosis was added after observing the original neural pilot; it is not an independent preregistered confirmation.",
+    "Count models are deterministic and fitted once; original neural rows retain their actual three seeds.",
+    "Same 130-way pitch vocabulary, train-window pairs and held-out prediction positions; neither count baseline uses timing groups.",
+    "Unigram ignores context; bigram uses only the immediately observed pitch. Argmax ties select the smallest pitch ID.",
+    "Alpha is selected separately for each count model on validation macro-work NLL, with test untouched until selection is saved.",
+    "This pitch-sequence task still does not evaluate composition quality, actual score bars, audio timbre or expert preference."
+  ]
+}

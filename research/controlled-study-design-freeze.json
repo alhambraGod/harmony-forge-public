@@ -1,0 +1,8 @@
+{
+  "created_at_utc": "2026-11-04T05:24:18.518501+00:00",
+  "status": "Post-pilot design recorded before new study implementation/smoke/test; not public preregistration",
+  "sha256": {
+    "configs/controlled_study.json": "4582dabbd5435b271073f197400acf0996845a0c1d326cf3f0a625a3fcb2e17c",
+    "research/controlled-study-protocol.md": "ccb6e97160870a09ebbb48bd8978052e3db9e7ff90f1ed3b9e2be09c7f112c21"
+  }
+}

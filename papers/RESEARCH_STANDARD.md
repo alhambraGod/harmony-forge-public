@@ -1,0 +1,73 @@
+# Research Standard for the Four Music-Model Drafts
+
+Updated: 4 November 2026. This is an evidence-based development standard, not an acceptance prediction or a claim that the drafts already meet NeurIPS quality. The present package contains a retained initial pilot, a completed five-condition controlled follow-up for draft A, and three unexecuted application research protocols. English prose, equations, page count, and the official style file improve presentation; they do not establish a scientific contribution.
+
+## Official review criteria
+
+The [NeurIPS 2026 Reviewer Guidelines](https://neurips.cc/Conferences/2026/ReviewerGuidelines) assess technical quality, clarity, significance, and originality in the context of the declared contribution type. Claims need support and limitations need honest treatment. Originality can come from a new insight or problem formulation, rather than a new module. Theory submissions require sound arguments and appropriate assumptions; experiments are not universally required for a valid theoretical contribution. Use-inspired work must connect methods and evaluation to a genuine application. Concept & Feasibility and Negative Results retain high originality and significance requirements: an unfinished implementation or a weak model losing to a baseline is not automatically a substantial contribution.
+
+The [2026 Main Track Handbook](https://neurips.cc/Conferences/2026/MainTrackHandbook) also calls for sufficient information to reproduce results, training and evaluation code with dependencies, disclosed data restrictions, and the paper checklist. Its formatting and submission rules are separate requirements. We use these sources to guide evidence collection, not to assign speculative reviewer scores.
+
+## Three verified NeurIPS examples
+
+These papers are selected as relevant methodological examples from the official proceedings. No award or “best paper” designation is claimed. Their published experiments are author-reported evidence, not replications performed in this repository. They are not an exhaustive review of the nearest 2026 work.
+
+| Published work | Specific contribution and evidence inspected | Lesson for this project |
+|---|---|---|
+| **MusicGen: Simple and Controllable Music Generation**, NeurIPS 2023 | A single language model handles multiple audio-code streams through interleaving patterns. Section 3.3 specifies baselines and objective/subjective evaluation; Section 4.4 compares codebook patterns, model sizes, and memorization. Tables 4–5 expose quality–computation trade-offs rather than relying on one winning metric. [Official record](https://proceedings.neurips.cc/paper_files/paper/2023/hash/94b472a1842cd7c56dcb125fb2765fbd-Abstract-Conference.html), [paper](https://proceedings.neurips.cc/paper_files/paper/2023/file/94b472a1842cd7c56dcb125fb2765fbd-Paper-Conference.pdf). | Explain what the representation/factorization changes, isolate it experimentally, and evaluate actual generated outputs. Model size must be justified by measured quality and cost; lower token loss alone is insufficient. |
+| **Museformer: Transformer with Fine- and Coarse-Grained Attention for Music Generation**, NeurIPS 2022 | The method combines detailed attention to selected bars with summaries of other bars. Section 4.3 removes coarse attention and replaces structure-based selection with recent bars. Section 4.4 and Figure 4 connect complexity analysis to measured memory and runtime across sequence lengths. The stated complexity still contains a quadratic term; practical scaling is not a universal linear-time theorem. [Official record](https://proceedings.neurips.cc/paper_files/paper/2022/hash/092c2d45005ea2db40fc24c470663416-Abstract-Conference.html), [paper](https://proceedings.neurips.cc/paper_files/paper/2022/file/092c2d45005ea2db40fc24c470663416-Paper-Conference.pdf). | Separate musical structure from recency and compression effects. Derive costs for the actual mechanism and measure them under stated hardware conditions. A fixed two-second grouping is not verified bar structure. |
+| **Denoising Diffusion Probabilistic Models**, NeurIPS 2020 | Sections 2–3 derive the training objective and its relation to denoising score matching; Section 4.2 tests parameterization and objective choices. The paper distinguishes likelihood from sample quality and discusses their trade-off rather than treating them as interchangeable. [Official record](https://proceedings.neurips.cc/paper/2020/hash/4c5bcfec8584af0d967f1ab10179ca4b-Abstract.html), [paper](https://proceedings.neurips.cc/paper/2020/file/4c5bcfec8584af0d967f1ab10179ca4b-Paper.pdf). | A generative objective needs a precise probabilistic or dynamical meaning and tests of its design choices. This is an image-generation example of methodological rigor, not direct music evidence and not a claim that Flow Matching originates here. |
+
+Venue corrections matter: [Scalable Diffusion Models with Transformers](https://openaccess.thecvf.com/content/ICCV2023/html/Peebles_Scalable_Diffusion_Models_with_Transformers_ICCV_2023_paper.html) is an ICCV 2023 paper; the original Mamba conference paper is identified as COLM 2024 in its [OpenReview paper](https://openreview.net/pdf?id=tEYskw1VY2). Neither is used here as a NeurIPS publication. The OpenReview direct page required browser verification during this check; its indexed primary PDF supplied the conference statement.
+
+## Operational research requirements
+
+The following are our project-specific requirements inferred from the criteria and examples above. They are not a universal checklist that guarantees acceptance.
+
+| Dimension | Evidence needed before a strong research claim |
+|---|---|
+| Problem | Define the user or scientific failure, permitted inputs, output contract, population, and a falsifiable claim. Distinguish pitch prediction, composition, audio synthesis, editing, and criticism. |
+| Novelty | Compare the exact new element against the closest methods and non-neural alternatives. State what is inherited, what changes, and why the difference matters. Citation existence checks do not establish novelty. |
+| Theory and formalism | Define variables, information available at inference, assumptions, and objectives. Prove any asserted guarantee and identify its domain. Algebraic identities, copied losses, or exact copying outside an edit mask are not new theoretical results. Do not invent a theorem to decorate an empirical paper. |
+| Evidence | Make the experiment measure the stated capability, with realistic data and task-matched baselines. Separate oracle conditions, teacher-forced prediction, reconstruction, and open generation. Give effect sizes, uncertainty at the independent sampling unit, and adverse results. |
+| Ablation | Test the main causal alternatives, not merely remove an arbitrary component. Match information, data access, tuning effort, and compute where feasible; disclose differences otherwise. Controls must be selected before a new confirmatory evaluation. |
+| Scaling | Measure quality, memory, training/inference cost, and context-length behavior for the proposed use. Small models can answer scoped questions; they cannot justify a 32B architecture or S5000 cost. A scaling law needs multiple scales and a stated fit domain. |
+| Reproducibility | Provide immutable data/split manifests, source and dependency versions, configuration, seeds, preprocessing, logs, checkpoints where permitted, raw evaluation records, and an executable path to every table. Identify unavailable components and licensing restrictions. |
+| Interpretation | Separate a limited observation from its broader explanation. A negative result needs a useful diagnosis, adequate optimization and controls, and evidence that it is not simply an implementation or budget failure. |
+
+For listening and criticism studies, record listener qualifications, assignment/randomization, rating anchors, exclusions, consent arrangements, and song/listener dependence. Evaluate factual evidence separately from aesthetic preference. These are requirements for the planned applications; no listening study has been performed in this package.
+
+## Gap matrix for the current four drafts
+
+Status is assessed from the draft sources and existing artifacts, not from hypothetical future outcomes.
+
+| Draft | Evidence currently available | Main gap to a strong research contribution | Next decisive study |
+|---|---|---|---|
+| **A: Time grouping and causal pitch prediction** — [source](a_structure/source/main.tex) | Elementary attention identities, retained pilot/count diagnosis, and 15 completed 2,000-update neural runs: flat, group bias, group-input encoding, token locality, and shifted group. New test works and same-validation learning curves are recorded. | The original grouping beats flat/input encoding but loses to token locality and the shifted grid. This narrows the mechanism claim; it does not establish score structure or identify the sole cause. One small piano setting, three seeds, fixed control choices, and no listening evidence remain. | Independently replicate the scoped result; test group width, matched random segmentation, simultaneous-note ordering, and musically verified boundaries under a frozen new design. Broaden model/data settings only as needed for the intended claim; do not repeat already completed controls as if missing. |
+| **B: Intervenable multi-track generation** — [source](b_intervention/source/main.tex) | A masked conditional-flow specification, distinct latent/waveform masks, an exact-copy interface argument, and planned controls. The low-dimensional Flow tests are not a stem-generation experiment. | No trained multi-track system, accepted dataset, intervention outputs, or listening evidence. Nearest work already supports stems/editing. Exact preservation in locked mode is guaranteed copying, not learned success. | Build one licensed, synchronized intervention dataset and task-matched baselines. Test edit success separately from non-target preservation and ensemble coherence; ablate shared structure and cross-track conditioning under identical edit/rendering rules. |
+| **C: Contextual tone and singable melody** — [source](c_singability/source/main.tex) | A locally factored alignment distribution with exact dynamic programming, a duration-feasibility invariant, and a separate proposed relation re-ranker. | No aligned corpus, trained system, pronunciation validation, or singing/listener study. Chinese support and tone conditioning already have precedents. Rule consistency does not establish intelligibility or naturalness. | Start with a clearly bounded language, annotate alignment uncertainty and contextual pronunciation, compare task-matched baselines, and test no-tone/lexical-tone/contextual-tone and fixed/variable-alignment variants with a controlled renderer and independent qualified listeners. |
+| **D: Evidence-localized music criticism** — [source](d_grounded_critic/source/main.tex) | A staged locator/verifier specification, fixed-probe Brier endpoint, work-weighted risk–coverage analysis, and controlled evidence tests. | No critic model, independent annotation, calibration, localization, or repair results. A global score and fluent explanation do not establish evidence fidelity. | Construct held-out factual claims and counterfactual edits; test evidence localization, false positives, calibration/abstention, and blinded repair outcomes. Ablate evidence retrieval and calibration while separating factual judgments from subjective preference. |
+
+## Completed evidence for draft A
+
+The [original pilot](../results/pilot/maestro_pilot_20261104/summary.json) and [later count diagnosis](../results/diagnostics/count_baselines_20261104/summary.json) are retained: at 200 updates, biased-neural NLL was 4.046662 and bigram NLL was 3.846685 on that original test set. The later [controlled-study summary](../results/controlled/temporal_controls_20261104/summary.json) and [artifact review](../review/2026-11-04/controlled-study-review.md) record 2,000 updates for five conditions across three paired seeds and a new 32-work test set:
+
+| Condition | New-test work-macro NLL |
+|---|---:|
+| Flat | 3.463084 |
+| Two-second group bias | 3.450073 |
+| Fixed group-input encoding | 3.457360 |
+| Token-locality bias | 3.444175 |
+| One-second-shifted group grid | 3.446728 |
+| Unigram | 3.983759 |
+| Bigram | 3.763013 |
+
+The original group bias improves over flat and the tested group-input encoding, but is worse than token locality and the shifted grid. Four planned exploratory contrasts use work-bootstrap percentile intervals with Bonferroni adjustment; their coverage is approximate and conditional on the three fitted seeds. These results support a limited locality/origin-sensitivity interpretation, not the conclusion that locality is the only mechanism or that arbitrary grids encode musical bars.
+
+All neural conditions now outperform the count models on new-test NLL. The same validation pool shows the improvement with longer training: flat NLL falls from 4.107930 at 200 updates to 3.592172 at 2,000; group-bias NLL falls from 4.106389 to 3.581026. The first 200-step flat/group checkpoints reproduce the original trajectories, so they are not independent replications. Old and new test NLLs must not be treated as a controlled learning curve because their test works differ. Count fitting and neural optimization still have different exposure/compute. The follow-up was designed after the pilot and remains exploratory despite using previously unevaluated test works.
+
+## Completion and source discipline
+
+A draft becomes a completed research paper only when its central contribution has evidence appropriate to its type, alternatives have been addressed, and the abstract/conclusion describe what was actually established. Drafts B–D currently remain protocols; A now has a completed small controlled study with a narrower, partially negative mechanism finding. Broader usefulness, novelty, and independent confirmation remain open. Do not split one insufficient experiment across several papers to satisfy a paper-count target. A narrower, fully supported contribution is preferable to unsupported coverage of lyrics, composition, evaluation, and every instrument.
+
+The official guidelines and the three proceedings papers above are the independent sources for this standard, accessed on 4 November 2026. They have not been added to the shared BibTeX file as part of this task. The current 18 manuscript references retain their separate [citation audit](citation-audit.md). Future literature work must check exact versions and nearby competing methods before making a novelty or priority claim.

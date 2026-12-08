@@ -1,0 +1,91 @@
+{
+  "bib_entries": 18,
+  "checks": {
+    "papers/a_structure/source/main.tex": {
+      "citation_keys": [
+        "copet2024musicgen",
+        "hawley2026midiraejepa",
+        "hawthorne2019maestro",
+        "huang2018musictransformer",
+        "yu2022museformer",
+        "yu2026midirepa"
+      ],
+      "sha256": "3b26d09613fd0e71011b93c017edbc06c0e155ae066578f0c19da71875af2413",
+      "edition": "public"
+    },
+    "papers/a_structure/source/neurips.tex": {
+      "citation_keys": [
+        "copet2024musicgen",
+        "hawley2026midiraejepa",
+        "hawthorne2019maestro",
+        "huang2018musictransformer",
+        "yu2022museformer",
+        "yu2026midirepa"
+      ],
+      "sha256": "2d3d8a869441dedb474012a7826ad5eecea6a51cb949f90ab2b1081f8c241254",
+      "edition": "neurips"
+    },
+    "papers/b_intervention/source/main.tex": {
+      "citation_keys": [
+        "copet2024musicgen",
+        "lipman2023flowmatching",
+        "manilow2019slakh",
+        "rouard2025musicgenstem",
+        "wu2026stemphonic"
+      ],
+      "sha256": "c0359ad6eb0a0c2138c9f857e55c803adaf2a61eea732abc5267ff5e22a4faee",
+      "edition": "public"
+    },
+    "papers/b_intervention/source/neurips.tex": {
+      "citation_keys": [
+        "copet2024musicgen",
+        "lipman2023flowmatching",
+        "manilow2019slakh",
+        "rouard2025musicgenstem",
+        "wu2026stemphonic"
+      ],
+      "sha256": "2d3d8a869441dedb474012a7826ad5eecea6a51cb949f90ab2b1081f8c241254",
+      "edition": "neurips"
+    },
+    "papers/c_singability/source/main.tex": {
+      "citation_keys": [
+        "ding2025songcomposer",
+        "li2026aria",
+        "sarawagi2004semimarkov"
+      ],
+      "sha256": "816e7c72c789635dac99942e21a4e5de6b559aac2fc7c3759d0a68cf605f1015",
+      "edition": "public"
+    },
+    "papers/c_singability/source/neurips.tex": {
+      "citation_keys": [
+        "ding2025songcomposer",
+        "li2026aria",
+        "sarawagi2004semimarkov"
+      ],
+      "sha256": "2d3d8a869441dedb474012a7826ad5eecea6a51cb949f90ab2b1081f8c241254",
+      "edition": "neurips"
+    },
+    "papers/d_grounded_critic/source/main.tex": {
+      "citation_keys": [
+        "geifman2017selective",
+        "ghosh2025musicflamingo",
+        "guo2017calibration",
+        "kilgour2019fad",
+        "zhu2026muqeval"
+      ],
+      "sha256": "7b3d46014d8165465d052a8441a3d1e3f22ef8ab68a200f6290352d57535b20b",
+      "edition": "public"
+    },
+    "papers/d_grounded_critic/source/neurips.tex": {
+      "citation_keys": [
+        "geifman2017selective",
+        "ghosh2025musicflamingo",
+        "guo2017calibration",
+        "kilgour2019fad",
+        "zhu2026muqeval"
+      ],
+      "sha256": "2d3d8a869441dedb474012a7826ad5eecea6a51cb949f90ab2b1081f8c241254",
+      "edition": "neurips"
+    }
+  }
+}

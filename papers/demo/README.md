@@ -1,0 +1,15 @@
+# NeurIPS 2026 paper examples
+
+Each PDF lists **Zhongguancun Academy** in the author affiliations on page 1. The presentation categories below come from the [NeurIPS 2026 program](https://neurips.cc/Downloads/2026). The PDF links identify the exact arXiv versions saved here on 8 December 2026.
+
+| Paper | Track and presentation | Downloaded version | Where to look |
+|---|---|---|---|
+| [APS: Bias-Controlled Adaptive Prototype Simulation for Population-Scale LLM Agents](APS.pdf) | Main track · [Oral](https://neurips.cc/virtual/2026/oral/149525) | [arXiv v1](https://arxiv.org/pdf/2605.27419v1), preprint | Tables 2 and 3 (pp. 7–8) show how to compare methods under the same budget and then test the contribution of each mechanism. |
+| [Binding Mode Matters: Hotspot-Aware Drug Discovery via Explorative Preferences](Binding-Mode-Matters.pdf) | Main track · [Spotlight](https://neurips.cc/virtual/2026/poster/153924) | [arXiv v1](https://arxiv.org/pdf/2611.14956v1), NeurIPS 2026 footer | Page 1 shows six numbered affiliations and a corresponding-author footnote with two email addresses. Tables 1–3 (p. 7) report variability across runs. |
+| [Differencing the Diffusion Trajectory toward Uncertain Components for Time Series Forecasting](DiffDiff.pdf) | Main track · [Poster](https://neurips.cc/virtual/2026/poster/154330) | [arXiv v2](https://arxiv.org/pdf/2607.22599v2), NeurIPS 2026 footer | For the temporal-grouping manuscript, compare Tables 1 and 2 (p. 7). They put ablations and baseline comparisons on the same datasets and forecasting horizons. |
+| [SimCT: Recovering Lost Supervision for Cross-Tokenizer On-Policy Distillation](SimCT.pdf) | Main track · [Poster](https://neurips.cc/virtual/2026/poster/153233) | [arXiv v5](https://arxiv.org/pdf/2605.07711v5), NeurIPS 2026 footer | For the lyrics–melody alignment manuscript, follow Figures 1, 3 and 4 (pp. 2, 8–9). They illustrate a mismatch, measure how much supervision is recovered and test the alignment choices separately. |
+| [SpreadsheetBench 2: Evaluating Agents on End-to-End Business Spreadsheet Workflows](SpreadsheetBench-2.pdf) | Evaluations and Datasets · [Poster](https://neurips.cc/virtual/2026/poster/139155) | [arXiv v2](https://arxiv.org/pdf/2606.29955v2), NeurIPS 2026 track footer | For the music-criticism evaluation, see how Figure 2 (p. 4) documents benchmark construction and Figure 5 (p. 8) breaks failures into categories. |
+
+For author and email placement, start with page 1 of *Binding Mode Matters* or *SpreadsheetBench 2*. APS carries a preprint footer. For anonymous submissions, use the review mode in the [official NeurIPS 2026 formatting instructions and LaTeX template](https://media.neurips.cc/Conferences/NeurIPS2026/Formatting_Instructions_For_NeurIPS_2026.zip).
+
+The PDFs are reproduced unchanged, with author credits on their title pages. The authors released APS, Binding Mode Matters, DiffDiff and SimCT under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and SpreadsheetBench 2 under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The source for each copy is linked in the table.

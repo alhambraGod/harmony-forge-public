@@ -1,0 +1,385 @@
+{
+  "date": "2026-11-04",
+  "archive": "archive/2026-11-04-before-bcd-layout",
+  "moves": [
+    {
+      "old_path": "papers/b_intervention/build-output.txt",
+      "new_path": "papers/b_intervention/build/public/build-output.txt",
+      "sha256_before": "60dff544ac706962902d36e0bb26d08edce812c1fd76dbf3231f5e8f7660d34f",
+      "sha256_after_move": "60dff544ac706962902d36e0bb26d08edce812c1fd76dbf3231f5e8f7660d34f"
+    },
+    {
+      "old_path": "papers/b_intervention/checklist.tex",
+      "new_path": "papers/b_intervention/source/checklist.tex",
+      "sha256_before": "22d0d211977be471c0cb5a728180b8d28ef8f3814b87b9f2e2d8ba5dc48e0531",
+      "sha256_after_move": "22d0d211977be471c0cb5a728180b8d28ef8f3814b87b9f2e2d8ba5dc48e0531"
+    },
+    {
+      "old_path": "papers/b_intervention/main.aux",
+      "new_path": "papers/b_intervention/build/public/main.aux",
+      "sha256_before": "1575142280dcd6e8321b4565ad2b9c7def4ebe57ff4927bdbbb9aee27bde137c",
+      "sha256_after_move": "1575142280dcd6e8321b4565ad2b9c7def4ebe57ff4927bdbbb9aee27bde137c"
+    },
+    {
+      "old_path": "papers/b_intervention/main.bbl",
+      "new_path": "papers/b_intervention/build/public/main.bbl",
+      "sha256_before": "8ca75da8f6406c9e1cdf216d47b2ebeea3bf3ce57a3da65b828df1dd08a9af59",
+      "sha256_after_move": "8ca75da8f6406c9e1cdf216d47b2ebeea3bf3ce57a3da65b828df1dd08a9af59"
+    },
+    {
+      "old_path": "papers/b_intervention/main.blg",
+      "new_path": "papers/b_intervention/build/public/main.blg",
+      "sha256_before": "e8ae7391ef06ab385fc7c242356f5763ce73c4ce0b837e96a2a5a52bcda4b03d",
+      "sha256_after_move": "e8ae7391ef06ab385fc7c242356f5763ce73c4ce0b837e96a2a5a52bcda4b03d"
+    },
+    {
+      "old_path": "papers/b_intervention/main.log",
+      "new_path": "papers/b_intervention/build/public/main.log",
+      "sha256_before": "f2cb0cd5ff7830954f6c1003193d2a54883021923a85d371b7d2eb4f5a00ef3e",
+      "sha256_after_move": "f2cb0cd5ff7830954f6c1003193d2a54883021923a85d371b7d2eb4f5a00ef3e"
+    },
+    {
+      "old_path": "papers/b_intervention/main.out",
+      "new_path": "papers/b_intervention/build/public/main.out",
+      "sha256_before": "9f56579dd44ab806a5278ae19b452acfa1ca0e3b44d7f416491d02343de991e1",
+      "sha256_after_move": "9f56579dd44ab806a5278ae19b452acfa1ca0e3b44d7f416491d02343de991e1"
+    },
+    {
+      "old_path": "papers/b_intervention/main.pdf",
+      "new_path": "papers/b_intervention/pdf/public.pdf",
+      "sha256_before": "8e0b78887160d2124fe2460686f207dad6880ab9fbeba63f34584af9fcad1ac7",
+      "sha256_after_move": "8e0b78887160d2124fe2460686f207dad6880ab9fbeba63f34584af9fcad1ac7"
+    },
+    {
+      "old_path": "papers/b_intervention/main.tex",
+      "new_path": "papers/b_intervention/source/main.tex",
+      "sha256_before": "414242b326866fd562e99b49e7708cd1f3cda66753851b27e1a6cb436f63c49f",
+      "sha256_after_move": "414242b326866fd562e99b49e7708cd1f3cda66753851b27e1a6cb436f63c49f"
+    },
+    {
+      "old_path": "papers/b_intervention/main.xdv",
+      "new_path": "papers/b_intervention/build/public/main.xdv",
+      "sha256_before": "1c1921fb093d6dfb9d6d2ce0c1f51760ed57ca009a9ede509cc59c9bf5ceba47",
+      "sha256_after_move": "1c1921fb093d6dfb9d6d2ce0c1f51760ed57ca009a9ede509cc59c9bf5ceba47"
+    },
+    {
+      "old_path": "papers/b_intervention/neurips-build-output.txt",
+      "new_path": "papers/b_intervention/build/neurips/neurips-build-output.txt",
+      "sha256_before": "6ecf4a5504c25de74e979e178a27dd78dff647418cc57175e1a95a1a665533fc",
+      "sha256_after_move": "6ecf4a5504c25de74e979e178a27dd78dff647418cc57175e1a95a1a665533fc"
+    },
+    {
+      "old_path": "papers/b_intervention/neurips.aux",
+      "new_path": "papers/b_intervention/build/neurips/neurips.aux",
+      "sha256_before": "2ff559a151dce5fda53aebeded95f2c7dbc390d50064c7b745eb05f24720e0b8",
+      "sha256_after_move": "2ff559a151dce5fda53aebeded95f2c7dbc390d50064c7b745eb05f24720e0b8"
+    },
+    {
+      "old_path": "papers/b_intervention/neurips.bbl",
+      "new_path": "papers/b_intervention/build/neurips/neurips.bbl",
+      "sha256_before": "8ca75da8f6406c9e1cdf216d47b2ebeea3bf3ce57a3da65b828df1dd08a9af59",
+      "sha256_after_move": "8ca75da8f6406c9e1cdf216d47b2ebeea3bf3ce57a3da65b828df1dd08a9af59"
+    },
+    {
+      "old_path": "papers/b_intervention/neurips.blg",
+      "new_path": "papers/b_intervention/build/neurips/neurips.blg",
+      "sha256_before": "d8692a34958d27c0c57459f610aae8f8c0efff85f9d251451956238aaffceea8",
+      "sha256_after_move": "d8692a34958d27c0c57459f610aae8f8c0efff85f9d251451956238aaffceea8"
+    },
+    {
+      "old_path": "papers/b_intervention/neurips.log",
+      "new_path": "papers/b_intervention/build/neurips/neurips.log",
+      "sha256_before": "78683e5f6b38823228b72c06fb66b9fc8d4c465ba045e52b5789eb43b5496e6a",
+      "sha256_after_move": "78683e5f6b38823228b72c06fb66b9fc8d4c465ba045e52b5789eb43b5496e6a"
+    },
+    {
+      "old_path": "papers/b_intervention/neurips.out",
+      "new_path": "papers/b_intervention/build/neurips/neurips.out",
+      "sha256_before": "9f56579dd44ab806a5278ae19b452acfa1ca0e3b44d7f416491d02343de991e1",
+      "sha256_after_move": "9f56579dd44ab806a5278ae19b452acfa1ca0e3b44d7f416491d02343de991e1"
+    },
+    {
+      "old_path": "papers/b_intervention/neurips.pdf",
+      "new_path": "papers/b_intervention/pdf/neurips.pdf",
+      "sha256_before": "dfcd560909f5c02cbfa6b638238bc73b92184e939d289af8d270cd00de2d6611",
+      "sha256_after_move": "dfcd560909f5c02cbfa6b638238bc73b92184e939d289af8d270cd00de2d6611"
+    },
+    {
+      "old_path": "papers/b_intervention/neurips.tex",
+      "new_path": "papers/b_intervention/source/neurips.tex",
+      "sha256_before": "2d3d8a869441dedb474012a7826ad5eecea6a51cb949f90ab2b1081f8c241254",
+      "sha256_after_move": "2d3d8a869441dedb474012a7826ad5eecea6a51cb949f90ab2b1081f8c241254"
+    },
+    {
+      "old_path": "papers/b_intervention/neurips.xdv",
+      "new_path": "papers/b_intervention/build/neurips/neurips.xdv",
+      "sha256_before": "91a5edda60b08604e444c19afec81b54c9ef6b11e8d496a4cfcd89cdafaaed2a",
+      "sha256_after_move": "91a5edda60b08604e444c19afec81b54c9ef6b11e8d496a4cfcd89cdafaaed2a"
+    },
+    {
+      "old_path": "papers/b_intervention/neurips_2026.sty",
+      "new_path": "papers/b_intervention/source/neurips_2026.sty",
+      "sha256_before": "c3fc2894e83d2517ca18b66741d6c595986d97957dc08ec08bb2125a7ec4555a",
+      "sha256_after_move": "c3fc2894e83d2517ca18b66741d6c595986d97957dc08ec08bb2125a7ec4555a"
+    },
+    {
+      "old_path": "papers/b_intervention/protocol.md",
+      "new_path": "papers/b_intervention/research/protocol.md",
+      "sha256_before": "9d52d293590a549917d5ba9b05cbe3031b46d293a86b1ac9c2142693eec93538",
+      "sha256_after_move": "9d52d293590a549917d5ba9b05cbe3031b46d293a86b1ac9c2142693eec93538"
+    },
+    {
+      "old_path": "papers/c_singability/build-output.txt",
+      "new_path": "papers/c_singability/build/public/build-output.txt",
+      "sha256_before": "7374e33eaf5bfd254db7aad566cf9d7c3a7fedee437141290442f7baad25f0d7",
+      "sha256_after_move": "7374e33eaf5bfd254db7aad566cf9d7c3a7fedee437141290442f7baad25f0d7"
+    },
+    {
+      "old_path": "papers/c_singability/checklist.tex",
+      "new_path": "papers/c_singability/source/checklist.tex",
+      "sha256_before": "22d0d211977be471c0cb5a728180b8d28ef8f3814b87b9f2e2d8ba5dc48e0531",
+      "sha256_after_move": "22d0d211977be471c0cb5a728180b8d28ef8f3814b87b9f2e2d8ba5dc48e0531"
+    },
+    {
+      "old_path": "papers/c_singability/main.aux",
+      "new_path": "papers/c_singability/build/public/main.aux",
+      "sha256_before": "1b42cb53c4b7a458195cda0e58083ef1222a14ceb99008dc6f1b2eae7c792c68",
+      "sha256_after_move": "1b42cb53c4b7a458195cda0e58083ef1222a14ceb99008dc6f1b2eae7c792c68"
+    },
+    {
+      "old_path": "papers/c_singability/main.bbl",
+      "new_path": "papers/c_singability/build/public/main.bbl",
+      "sha256_before": "1a4e222277d6a6f111dd64eb66609699540e1ec0216b699632cc4cfa964740fa",
+      "sha256_after_move": "1a4e222277d6a6f111dd64eb66609699540e1ec0216b699632cc4cfa964740fa"
+    },
+    {
+      "old_path": "papers/c_singability/main.blg",
+      "new_path": "papers/c_singability/build/public/main.blg",
+      "sha256_before": "e8ae7391ef06ab385fc7c242356f5763ce73c4ce0b837e96a2a5a52bcda4b03d",
+      "sha256_after_move": "e8ae7391ef06ab385fc7c242356f5763ce73c4ce0b837e96a2a5a52bcda4b03d"
+    },
+    {
+      "old_path": "papers/c_singability/main.log",
+      "new_path": "papers/c_singability/build/public/main.log",
+      "sha256_before": "acffc5f297e7bf551f0ac1b82dff09981ddd1cb43fd516071add6607503b0060",
+      "sha256_after_move": "acffc5f297e7bf551f0ac1b82dff09981ddd1cb43fd516071add6607503b0060"
+    },
+    {
+      "old_path": "papers/c_singability/main.out",
+      "new_path": "papers/c_singability/build/public/main.out",
+      "sha256_before": "593ac32b397f2fa2c0108bc6baf9401eb5f0b5f25c289390dc2dfa9e4475ba29",
+      "sha256_after_move": "593ac32b397f2fa2c0108bc6baf9401eb5f0b5f25c289390dc2dfa9e4475ba29"
+    },
+    {
+      "old_path": "papers/c_singability/main.pdf",
+      "new_path": "papers/c_singability/pdf/public.pdf",
+      "sha256_before": "fc029c3435153e1ee10b4b91e651661f638984b9fe9a76878016a0fdb77e51ae",
+      "sha256_after_move": "fc029c3435153e1ee10b4b91e651661f638984b9fe9a76878016a0fdb77e51ae"
+    },
+    {
+      "old_path": "papers/c_singability/main.tex",
+      "new_path": "papers/c_singability/source/main.tex",
+      "sha256_before": "5850cffaccb8c8667cd037295a10345b6d4aa4dd87c564b3df76cb63e58ae739",
+      "sha256_after_move": "5850cffaccb8c8667cd037295a10345b6d4aa4dd87c564b3df76cb63e58ae739"
+    },
+    {
+      "old_path": "papers/c_singability/main.xdv",
+      "new_path": "papers/c_singability/build/public/main.xdv",
+      "sha256_before": "d29331849dda9494b95dea9d9d7ebea48eb4b5529ca54913c765f0e4ff519f34",
+      "sha256_after_move": "d29331849dda9494b95dea9d9d7ebea48eb4b5529ca54913c765f0e4ff519f34"
+    },
+    {
+      "old_path": "papers/c_singability/neurips-build-output.txt",
+      "new_path": "papers/c_singability/build/neurips/neurips-build-output.txt",
+      "sha256_before": "4ae62289905282785f48614c3770e57f9042fb3536d2a397775faffdd79a0c61",
+      "sha256_after_move": "4ae62289905282785f48614c3770e57f9042fb3536d2a397775faffdd79a0c61"
+    },
+    {
+      "old_path": "papers/c_singability/neurips.aux",
+      "new_path": "papers/c_singability/build/neurips/neurips.aux",
+      "sha256_before": "1e013c92d636dfc17a61ba713591c11bbac7b8b301c2dcee3712dbc66f95add5",
+      "sha256_after_move": "1e013c92d636dfc17a61ba713591c11bbac7b8b301c2dcee3712dbc66f95add5"
+    },
+    {
+      "old_path": "papers/c_singability/neurips.bbl",
+      "new_path": "papers/c_singability/build/neurips/neurips.bbl",
+      "sha256_before": "1a4e222277d6a6f111dd64eb66609699540e1ec0216b699632cc4cfa964740fa",
+      "sha256_after_move": "1a4e222277d6a6f111dd64eb66609699540e1ec0216b699632cc4cfa964740fa"
+    },
+    {
+      "old_path": "papers/c_singability/neurips.blg",
+      "new_path": "papers/c_singability/build/neurips/neurips.blg",
+      "sha256_before": "d8692a34958d27c0c57459f610aae8f8c0efff85f9d251451956238aaffceea8",
+      "sha256_after_move": "d8692a34958d27c0c57459f610aae8f8c0efff85f9d251451956238aaffceea8"
+    },
+    {
+      "old_path": "papers/c_singability/neurips.log",
+      "new_path": "papers/c_singability/build/neurips/neurips.log",
+      "sha256_before": "ff9a534675c05892bac8795e002a13d4627676bce21c0de2f2871a23a047169f",
+      "sha256_after_move": "ff9a534675c05892bac8795e002a13d4627676bce21c0de2f2871a23a047169f"
+    },
+    {
+      "old_path": "papers/c_singability/neurips.out",
+      "new_path": "papers/c_singability/build/neurips/neurips.out",
+      "sha256_before": "593ac32b397f2fa2c0108bc6baf9401eb5f0b5f25c289390dc2dfa9e4475ba29",
+      "sha256_after_move": "593ac32b397f2fa2c0108bc6baf9401eb5f0b5f25c289390dc2dfa9e4475ba29"
+    },
+    {
+      "old_path": "papers/c_singability/neurips.pdf",
+      "new_path": "papers/c_singability/pdf/neurips.pdf",
+      "sha256_before": "fdc7e30d16252839542c2af0f6d41850d48406d18474070e54adc9f179339294",
+      "sha256_after_move": "fdc7e30d16252839542c2af0f6d41850d48406d18474070e54adc9f179339294"
+    },
+    {
+      "old_path": "papers/c_singability/neurips.tex",
+      "new_path": "papers/c_singability/source/neurips.tex",
+      "sha256_before": "2d3d8a869441dedb474012a7826ad5eecea6a51cb949f90ab2b1081f8c241254",
+      "sha256_after_move": "2d3d8a869441dedb474012a7826ad5eecea6a51cb949f90ab2b1081f8c241254"
+    },
+    {
+      "old_path": "papers/c_singability/neurips.xdv",
+      "new_path": "papers/c_singability/build/neurips/neurips.xdv",
+      "sha256_before": "6c616e382648aff1764e7cd44f13e28f021156c382ea7ec912f495b6e0d224c7",
+      "sha256_after_move": "6c616e382648aff1764e7cd44f13e28f021156c382ea7ec912f495b6e0d224c7"
+    },
+    {
+      "old_path": "papers/c_singability/neurips_2026.sty",
+      "new_path": "papers/c_singability/source/neurips_2026.sty",
+      "sha256_before": "c3fc2894e83d2517ca18b66741d6c595986d97957dc08ec08bb2125a7ec4555a",
+      "sha256_after_move": "c3fc2894e83d2517ca18b66741d6c595986d97957dc08ec08bb2125a7ec4555a"
+    },
+    {
+      "old_path": "papers/c_singability/protocol.md",
+      "new_path": "papers/c_singability/research/protocol.md",
+      "sha256_before": "0938de50a9413899f5915382b4b6ed82e0c571f612c570093cc41b2bba74a6d2",
+      "sha256_after_move": "0938de50a9413899f5915382b4b6ed82e0c571f612c570093cc41b2bba74a6d2"
+    },
+    {
+      "old_path": "papers/d_grounded_critic/build-output.txt",
+      "new_path": "papers/d_grounded_critic/build/public/build-output.txt",
+      "sha256_before": "714128c37edbe83221435f7c0adae3b18e6b0bb8af934ad204744a4903a375d5",
+      "sha256_after_move": "714128c37edbe83221435f7c0adae3b18e6b0bb8af934ad204744a4903a375d5"
+    },
+    {
+      "old_path": "papers/d_grounded_critic/checklist.tex",
+      "new_path": "papers/d_grounded_critic/source/checklist.tex",
+      "sha256_before": "3f16920daa87176e4c58436658fa4cb46173ffc5c9100f59772c6d9ec6030bd6",
+      "sha256_after_move": "3f16920daa87176e4c58436658fa4cb46173ffc5c9100f59772c6d9ec6030bd6"
+    },
+    {
+      "old_path": "papers/d_grounded_critic/main.aux",
+      "new_path": "papers/d_grounded_critic/build/public/main.aux",
+      "sha256_before": "9e9e13ac82182ede819a59f9c0ce5fea07ed4139be65fe62def20471785f5cca",
+      "sha256_after_move": "9e9e13ac82182ede819a59f9c0ce5fea07ed4139be65fe62def20471785f5cca"
+    },
+    {
+      "old_path": "papers/d_grounded_critic/main.bbl",
+      "new_path": "papers/d_grounded_critic/build/public/main.bbl",
+      "sha256_before": "3e0cec4408a6bf93a85f1f83e5bb294122de05ece4e8b0af63c73f222ac4c7fd",
+      "sha256_after_move": "3e0cec4408a6bf93a85f1f83e5bb294122de05ece4e8b0af63c73f222ac4c7fd"
+    },
+    {
+      "old_path": "papers/d_grounded_critic/main.blg",
+      "new_path": "papers/d_grounded_critic/build/public/main.blg",
+      "sha256_before": "e8ae7391ef06ab385fc7c242356f5763ce73c4ce0b837e96a2a5a52bcda4b03d",
+      "sha256_after_move": "e8ae7391ef06ab385fc7c242356f5763ce73c4ce0b837e96a2a5a52bcda4b03d"
+    },
+    {
+      "old_path": "papers/d_grounded_critic/main.log",
+      "new_path": "papers/d_grounded_critic/build/public/main.log",
+      "sha256_before": "cdf7e92a52688eb7c1c80728b99f0d83b6488db1bf31a4e4348c861a73b3e3ff",
+      "sha256_after_move": "cdf7e92a52688eb7c1c80728b99f0d83b6488db1bf31a4e4348c861a73b3e3ff"
+    },
+    {
+      "old_path": "papers/d_grounded_critic/main.out",
+      "new_path": "papers/d_grounded_critic/build/public/main.out",
+      "sha256_before": "f7e3f3a1a6c7cc89f255cfa5473113b1717dc8fa0ff23438f2d9616b7657f1cc",
+      "sha256_after_move": "f7e3f3a1a6c7cc89f255cfa5473113b1717dc8fa0ff23438f2d9616b7657f1cc"
+    },
+    {
+      "old_path": "papers/d_grounded_critic/main.pdf",
+      "new_path": "papers/d_grounded_critic/pdf/public.pdf",
+      "sha256_before": "01238167fca957738c478367cb08d5bdb647fce96dbe0f56d5fdd50528db0782",
+      "sha256_after_move": "01238167fca957738c478367cb08d5bdb647fce96dbe0f56d5fdd50528db0782"
+    },
+    {
+      "old_path": "papers/d_grounded_critic/main.tex",
+      "new_path": "papers/d_grounded_critic/source/main.tex",
+      "sha256_before": "d003fad57f0ffb4e118c9eff2f4a4ef1c844aaaa6b619ed7502cec22f14eb364",
+      "sha256_after_move": "d003fad57f0ffb4e118c9eff2f4a4ef1c844aaaa6b619ed7502cec22f14eb364"
+    },
+    {
+      "old_path": "papers/d_grounded_critic/main.xdv",
+      "new_path": "papers/d_grounded_critic/build/public/main.xdv",
+      "sha256_before": "0dc2e3bb7205f3a10927715767c739deb4aaa896120889a4a1835e176e114d37",
+      "sha256_after_move": "0dc2e3bb7205f3a10927715767c739deb4aaa896120889a4a1835e176e114d37"
+    },
+    {
+      "old_path": "papers/d_grounded_critic/neurips-build-output.txt",
+      "new_path": "papers/d_grounded_critic/build/neurips/neurips-build-output.txt",
+      "sha256_before": "c5d9393cd491047bcc315bc5f7945874d8ca1d26165f2b98ae6a10eb0a03a3d0",
+      "sha256_after_move": "c5d9393cd491047bcc315bc5f7945874d8ca1d26165f2b98ae6a10eb0a03a3d0"
+    },
+    {
+      "old_path": "papers/d_grounded_critic/neurips.aux",
+      "new_path": "papers/d_grounded_critic/build/neurips/neurips.aux",
+      "sha256_before": "d2a6b00ecb2e15857d015273b3f5955499bdf10b139f6bf37f0204e3b475bf57",
+      "sha256_after_move": "d2a6b00ecb2e15857d015273b3f5955499bdf10b139f6bf37f0204e3b475bf57"
+    },
+    {
+      "old_path": "papers/d_grounded_critic/neurips.bbl",
+      "new_path": "papers/d_grounded_critic/build/neurips/neurips.bbl",
+      "sha256_before": "3e0cec4408a6bf93a85f1f83e5bb294122de05ece4e8b0af63c73f222ac4c7fd",
+      "sha256_after_move": "3e0cec4408a6bf93a85f1f83e5bb294122de05ece4e8b0af63c73f222ac4c7fd"
+    },
+    {
+      "old_path": "papers/d_grounded_critic/neurips.blg",
+      "new_path": "papers/d_grounded_critic/build/neurips/neurips.blg",
+      "sha256_before": "d8692a34958d27c0c57459f610aae8f8c0efff85f9d251451956238aaffceea8",
+      "sha256_after_move": "d8692a34958d27c0c57459f610aae8f8c0efff85f9d251451956238aaffceea8"
+    },
+    {
+      "old_path": "papers/d_grounded_critic/neurips.log",
+      "new_path": "papers/d_grounded_critic/build/neurips/neurips.log",
+      "sha256_before": "35f29f7142a2e38aeb8829ca45e5fb5db06c527a03fb77eefafa56478bfc55b8",
+      "sha256_after_move": "35f29f7142a2e38aeb8829ca45e5fb5db06c527a03fb77eefafa56478bfc55b8"
+    },
+    {
+      "old_path": "papers/d_grounded_critic/neurips.out",
+      "new_path": "papers/d_grounded_critic/build/neurips/neurips.out",
+      "sha256_before": "f7e3f3a1a6c7cc89f255cfa5473113b1717dc8fa0ff23438f2d9616b7657f1cc",
+      "sha256_after_move": "f7e3f3a1a6c7cc89f255cfa5473113b1717dc8fa0ff23438f2d9616b7657f1cc"
+    },
+    {
+      "old_path": "papers/d_grounded_critic/neurips.pdf",
+      "new_path": "papers/d_grounded_critic/pdf/neurips.pdf",
+      "sha256_before": "c735db631e6acbc5f6ab6e25ecea870bfee7da7b6e3706204bed5fc691ea312c",
+      "sha256_after_move": "c735db631e6acbc5f6ab6e25ecea870bfee7da7b6e3706204bed5fc691ea312c"
+    },
+    {
+      "old_path": "papers/d_grounded_critic/neurips.tex",
+      "new_path": "papers/d_grounded_critic/source/neurips.tex",
+      "sha256_before": "2d3d8a869441dedb474012a7826ad5eecea6a51cb949f90ab2b1081f8c241254",
+      "sha256_after_move": "2d3d8a869441dedb474012a7826ad5eecea6a51cb949f90ab2b1081f8c241254"
+    },
+    {
+      "old_path": "papers/d_grounded_critic/neurips.xdv",
+      "new_path": "papers/d_grounded_critic/build/neurips/neurips.xdv",
+      "sha256_before": "ce6233c38f7ebb2d085d913b18e03c05e6026eac68c46394d773bb75d037c30f",
+      "sha256_after_move": "ce6233c38f7ebb2d085d913b18e03c05e6026eac68c46394d773bb75d037c30f"
+    },
+    {
+      "old_path": "papers/d_grounded_critic/neurips_2026.sty",
+      "new_path": "papers/d_grounded_critic/source/neurips_2026.sty",
+      "sha256_before": "c3fc2894e83d2517ca18b66741d6c595986d97957dc08ec08bb2125a7ec4555a",
+      "sha256_after_move": "c3fc2894e83d2517ca18b66741d6c595986d97957dc08ec08bb2125a7ec4555a"
+    },
+    {
+      "old_path": "papers/d_grounded_critic/protocol.md",
+      "new_path": "papers/d_grounded_critic/research/protocol.md",
+      "sha256_before": "cf076509e9476bb574951e458fd3a8aa3d3397bc7b88e5559e0a69c79d28c901",
+      "sha256_after_move": "cf076509e9476bb574951e458fd3a8aa3d3397bc7b88e5559e0a69c79d28c901"
+    }
+  ],
+  "post_move_edits": "Only shared preamble/bibliography relative paths in the three main.tex sources; research protocols and scientific text remain unchanged. Compiler outputs may be regenerated during verification."
+}

@@ -1,0 +1,38 @@
+% Generated from preserved per-seed results; no additional test evaluation.
+\section{Seed-level results and measured training cost}
+\label{app:seeds}
+All seeds are included. Each entry in the first table is a work-macro test NLL over the same 32 works. The next table reports paired seed-level differences rather than treating seeds as additional independent compositions. The conditional work-bootstrap intervals in the main text quantify a different source of variability.
+
+\begin{center}\small
+\begin{tabular}{lrrr}\toprule
+Condition & Seed 17 & Seed 29 & Seed 43\\\midrule
+Flat & 3.477838 & 3.456439 & 3.454975 \\
+Two-second group bias & 3.459094 & 3.449212 & 3.441912 \\
+Fixed group input & 3.463879 & 3.454862 & 3.453340 \\
+Token locality & 3.452086 & 3.442347 & 3.438092 \\
+Shifted group bias & 3.455765 & 3.445017 & 3.439402 \\
+\bottomrule\end{tabular}
+\end{center}
+
+\begin{center}\small
+\begin{tabular}{lrrr}\toprule
+Group bias minus comparator & Seed 17 & Seed 29 & Seed 43\\\midrule
+Flat & $-0.018744$ & $-0.007227$ & $-0.013063$ \\
+Fixed group input & $-0.004784$ & $-0.005651$ & $-0.011428$ \\
+Token locality & $+0.007008$ & $+0.006865$ & $+0.003819$ \\
+Shifted group bias & $+0.003330$ & $+0.004195$ & $+0.002510$ \\
+\bottomrule\end{tabular}
+\end{center}
+
+The following measured CPU times in seconds cover each run's training updates, excluding validation and checkpoint writing. The whole-run wall time and process high-water memory in the main text have broader scope. Identical parameter counts and batches do not imply equal floating-point work. These tiny-model measurements cannot be extrapolated to a foundation-model training budget. The earlier pilot, count diagnosis, functional smokes, unit tests, and analysis also consumed compute; their records are retained separately, so the reported controlled-run wall time is not the total research-project cost.
+
+\begin{center}\small
+\begin{tabular}{lrrr}\toprule
+Condition & Seed 17 & Seed 29 & Seed 43\\\midrule
+Flat & 18.36 & 16.75 & 16.62 \\
+Two-second group bias & 19.10 & 17.30 & 17.19 \\
+Fixed group input & 17.79 & 17.22 & 17.31 \\
+Token locality & 16.81 & 17.08 & 17.23 \\
+Shifted group bias & 17.19 & 17.06 & 17.19 \\
+\bottomrule\end{tabular}
+\end{center}
