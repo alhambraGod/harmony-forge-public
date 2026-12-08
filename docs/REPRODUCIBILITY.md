@@ -11,7 +11,7 @@ pdflatex main.tex
 pdflatex main.tex
 ```
 
-The original PDF can be compared with the copy delivered in the same ZIP. Published bundle digests and the original rendering checks are in the [distribution manifest](../deliverables/manifest.json). Readers can check a downloaded ZIP using `shasum -a 256 <filename>` or `sha256sum <filename>`.
+The original PDF can be compared with the copy delivered in the same ZIP. Published bundle digests and the rendering checks for this release are in the [distribution manifest](../deliverables/manifest.json). Readers can check a downloaded ZIP using `shasum -a 256 <filename>` or `sha256sum <filename>`.
 
 ## Verify the published evidence
 
@@ -21,4 +21,4 @@ The original PDF can be compared with the copy delivered in the same ZIP. Publis
 
 ## Research materials
 
-The published papers retain the original directory descriptions, code-availability statements and checksums. Training and verification scripts, raw per-track records, acquisition manifests, binary datasets, checkpoints, and complete pre-revision archives are part of the separately maintained, access-controlled research repository. Historical command examples in the frozen papers assume access to that environment. The two downloadable publication bundles support the independent build above. For restricted research-material inquiries, use the correspondence address printed on each manuscript.
+The manuscripts link to the [public collection](https://github.com/alhambraGod/harmony-forge-public). The [PDF review](../papers/pdf-review.md) records the updated link checks, and the distribution manifest identifies the downloadable editions by their SHA-256 digests. Training and verification scripts, raw per-track records, acquisition manifests, binary datasets, checkpoints, and complete pre-revision archives are part of the separately maintained, access-controlled research repository. Historical command examples in the frozen papers assume access to that environment. The two downloadable publication bundles support the independent build above. For restricted research-material inquiries, use the correspondence address printed on each manuscript.

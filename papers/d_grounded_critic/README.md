@@ -26,7 +26,9 @@ Edit [source/main.tex](source/main.tex) for shared content. The official style i
 
 ## Rebuild and package
 
-Run from the repository root:
+For a public build, extract the [edition bundle](../../deliverables/README.md) and compile the standalone source for this paper using the [reproduction guide](../../docs/REPRODUCIBILITY.md).
+
+In the access-controlled development checkout, run these commands from the repository root.
 
 ```bash
 .venv/bin/python scripts/build_papers.py

@@ -50,7 +50,7 @@
     },
     {
       "answer": "No",
-      "justification": "Local code, splits, models and raw metrics are documented, but the public release package and its final licensing have not been completed."
+      "justification": "Code, splits, models and raw metrics are documented locally. Research code and model checkpoints are access-controlled."
     },
     {
       "answer": "NA",

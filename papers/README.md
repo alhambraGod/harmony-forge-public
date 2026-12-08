@@ -11,7 +11,7 @@ Updated 8 December 2026. The active manuscript package is English-only. The pape
 
 Each paper has one shared scientific source. All four papers separate `source/`, `pdf/`, `research/`, and `build/`; see the directory guides for [A](a_structure/README.md), [B](b_intervention/README.md), [C](c_singability/README.md), and [D](d_grounded_critic/README.md). In each folder, `source/main.tex` produces the default public edition at `pdf/<paper title> - public.pdf`, and `source/neurips.tex` enables the checklist for `pdf/neurips.pdf`. Public PDFs retain all scientific content, references, technical appendices and limitations. Public filenames use the complete displayed title, joining subtitle lines with ` - `. The title page of each preprint edition follows the typography of the [APS author block](demo/APS.pdf). The name **Xuhua Zhang**<sup>1,2</sup> is followed by <sup>1</sup>Zhongguancun Academy, Beijing, China and <sup>2</sup>Zhongguancun Institute of Artificial Intelligence on separate lines. The fourth line gives [zhangxuhua@zgci.ac.cn](mailto:zhangxuhua@zgci.ac.cn). The NeurIPS-format edition appends the complete venue checklist. A double-blind submission requires an anonymized manuscript.
 
-The project code repository is [Harmony Forge](https://github.com/alhambraGod/harmony-forge). All four papers include a clickable **Code availability** paragraph before the references in both editions. Existing artifact, data-access and release-status statements remain in place.
+All four papers link to the public manuscripts and reproduction notes in the **Code availability** paragraph before the references. Research code and model checkpoints are access-controlled. [Harmony Forge public repository](https://github.com/alhambraGod/harmony-forge-public)
 
 These are four research directions, not four completed NeurIPS-level contributions. [The research standard](RESEARCH_STANDARD.md) distinguishes presentation requirements from originality, technical correctness, significance, and adequate evidence, using verified published examples. [The citation audit](citation-audit.md) records the shared bibliography. Each NeurIPS-format edition includes an honestly answered venue checklist; unavailable evidence is not filled with invented results.
 
@@ -21,7 +21,16 @@ The earlier single bundle and pre-split files are preserved in the [edition arch
 
 ## Build and inspect
 
-From the repository root, with the pinned Python environment:
+Readers can compile any paper using the standalone LaTeX sources in the edition bundles. Extract the selected bundle, enter the paper's folder under `sources/`, and run the following commands with a full TeX distribution.
+
+```sh
+pdflatex main.tex
+bibtex main
+pdflatex main.tex
+pdflatex main.tex
+```
+
+The following commands regenerate research outputs and build both editions in the access-controlled development checkout. Run them from its root with the pinned Python environment.
 
 ```bash
 .venv/bin/python scripts/report_pilot.py
@@ -31,11 +40,11 @@ From the repository root, with the pinned Python environment:
 .venv/bin/python scripts/package_paper_editions.py
 ```
 
-The build and packaging commands use the locally installed Tectonic 0.15.0 binary and cached standard TeX resources. The build command accepts `--tectonic /path/to/tectonic` for another installation, or `--online` when missing standard resources must be downloaded. The packaging command currently uses the local `.cache/tectonic/tectonic` installation. Use the repository builder for all four papers so auxiliary files go to `build/public/` and `build/neurips/` while final PDFs go to `pdf/`. Shared inputs remain in `papers/`; keep that layout when copying the workspace. The standalone source folders in the delivery bundles can also be built with a full TeX distribution by running `pdflatex main.tex`, `bibtex main`, and two more `pdflatex main.tex` passes inside each exported folder.
+The build and packaging commands use the locally installed Tectonic 0.15.0 binary and cached standard TeX resources. The build command accepts `--tectonic /path/to/tectonic` for another installation, or `--online` when missing standard resources must be downloaded. The packaging command also accepts `--tectonic /path/to/tectonic`. Use the repository builder for all four papers so auxiliary files go to `build/public/` and `build/neurips/` while final PDFs go to `pdf/`. Shared inputs remain in `papers/`; keep that layout when copying the workspace.
 
 The official template provenance and archive hash are in [vendor/source.json](vendor/source.json). Each paper receives an identical, unmodified copy of the official style. The venue style sets the page geometry and body typography. The shared preamble formats the two affiliations and email and loads the mathematical, table, figure, citation, and link packages. Preprint mode is used instead of the accepted-paper `final` option.
 
-[Build metadata](build-manifest.json) records source, dependency, and PDF hashes. [PDF review](pdf-review.md) records page counts, English-only checks, citations, and rendered-page inspection. Build/render dependencies are listed in `requirements-pdf.txt`; they are not part of model training. Exact training and verification commands are in the [reproducibility guide](../docs/REPRODUCIBILITY.md).
+[Build metadata](build-manifest.json) records source, dependency, and PDF hashes. [PDF review](pdf-review.md) records page counts, English-only checks, citations, and rendered-page inspection. The development checkout lists build and rendering dependencies in `requirements-pdf.txt`. Consult the [reproducibility guide](../docs/REPRODUCIBILITY.md) for details about the materials available in this repository.
 
 ## Research and publication boundaries
 
@@ -43,4 +52,4 @@ The original and follow-up experiments must remain separate: the latter was desi
 
 The three unexecuted directions require real datasets, implementations, matched baselines, ablations, and independent task-specific evaluation before results and conclusions can be completed. Shared components do not automatically justify separate publications. If the evidence supports only one contribution, the papers should be consolidated.
 
-Contributions, funding, conflicts, and release licensing still require confirmation by the responsible investigator. AI assistance is disclosed; no AI is an author. No conference submission, arXiv upload, public repository release, or claim of acceptance has been made.
+Contributions, funding, and conflicts still require confirmation by the responsible investigator. AI assistance is disclosed. The public repository distributes the manuscripts and accompanying reproduction materials. The papers have not been submitted to a conference or uploaded to arXiv.

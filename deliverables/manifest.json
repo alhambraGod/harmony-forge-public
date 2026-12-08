@@ -4,8 +4,8 @@
     "public": {
       "file": "harmony-forge-public-arxiv.zip",
       "directory": "public-arxiv",
-      "sha256": "a3449bd0e9cbfb556799d915e9b1c049fad805331a1f859b8dd125e4111f1d02",
-      "bytes": 380561,
+      "sha256": "a46c73c5e254ab18418411010d4f62a8f1c681fe851f2d0ca0932c2c17774b5c",
+      "bytes": 380934,
       "entries": 26,
       "zip_crc_and_entry_hashes": "passed",
       "papers": {
@@ -14,36 +14,36 @@
           "pages": 9,
           "standalone_source_compiled": true,
           "export_text_and_pixels_match_workspace_pdf": true,
-          "workspace_pdf_sha256": "cc1f9364eb2f299d569a478123eab95844bab170a1e2dc5078a2296dafec4425"
+          "workspace_pdf_sha256": "b432001280b1f50221be6a37e632eac1a01bce261edec581236255c110cd419b"
         },
         "b_intervention": {
           "pdf": "Intervenable Multi-Track Music Generation with Shared Structural Conditions - A Research Protocol - public.pdf",
           "pages": 7,
           "standalone_source_compiled": true,
           "export_text_and_pixels_match_workspace_pdf": true,
-          "workspace_pdf_sha256": "e439f8df034eff5bf5f7b6405f8d0aa0e2b9de919fd44c40992d2f8a85a1b27f"
+          "workspace_pdf_sha256": "12cc8fa5f87445b8643bbe6a90274834c548b05582c444a1135fc374283ef75a"
         },
         "c_singability": {
           "pdf": "Contextual Tone and Variable-Length Alignment for Singable Lyrics and Melody - A Research Protocol - public.pdf",
           "pages": 7,
           "standalone_source_compiled": true,
           "export_text_and_pixels_match_workspace_pdf": true,
-          "workspace_pdf_sha256": "106a07fcb8a866682b7238074794ef108cd7eba44d101712911f69ee69322ac5"
+          "workspace_pdf_sha256": "67e94aa18389973bb8df0ff316d5d01d3a43e6efba26850984ed04a64f1e994f"
         },
         "d_grounded_critic": {
           "pdf": "Evidence-Localized and Calibrated Music Criticism - A Research Protocol for Verifiable Feedback - public.pdf",
           "pages": 7,
           "standalone_source_compiled": true,
           "export_text_and_pixels_match_workspace_pdf": true,
-          "workspace_pdf_sha256": "02f06265350173375a13498811d09bd1ae536afb694f871ad8d0eac3d8054c0e"
+          "workspace_pdf_sha256": "45b0ea09973050bd24387c37609b7c53e10dfc5e94ec9572ccb1aa674e9c6dce"
         }
       }
     },
     "neurips": {
       "file": "harmony-forge-neurips-format.zip",
       "directory": "neurips-format",
-      "sha256": "2298cd3119dc20377e6dbe518f2251d3b10ea5b4794585432ab1c09eac25b493",
-      "bytes": 495862,
+      "sha256": "8814ed303dcf3de705a489d578ff7d8044ae5964e060ec78c224dae4565c89c5",
+      "bytes": 496178,
       "entries": 30,
       "zip_crc_and_entry_hashes": "passed",
       "papers": {
@@ -52,28 +52,28 @@
           "pages": 16,
           "standalone_source_compiled": true,
           "export_text_and_pixels_match_workspace_pdf": true,
-          "workspace_pdf_sha256": "5596abfec91c129940ed24bdd19465413cdeff400cfc7398ec12840d53f906d2"
+          "workspace_pdf_sha256": "7b8b2fe96dea4a29c833f15e5aa93d9712bb64c639c3a67d5911a0f54099bf0e"
         },
         "b_intervention": {
           "pdf": "B_multitrack_intervention.pdf",
           "pages": 14,
           "standalone_source_compiled": true,
           "export_text_and_pixels_match_workspace_pdf": true,
-          "workspace_pdf_sha256": "23bca7ff213525440923bcab2b6617752e3d5745eb6ec04d8abf35df7eaf929c"
+          "workspace_pdf_sha256": "4e0198be357e16af2db91cd79c0f5fea99d76dcdce4ab602772c15c240bc201d"
         },
         "c_singability": {
           "pdf": "C_tone_and_alignment.pdf",
           "pages": 14,
           "standalone_source_compiled": true,
           "export_text_and_pixels_match_workspace_pdf": true,
-          "workspace_pdf_sha256": "4cccf49f1fc20e93bf99930a3a3908b12477e6923aaecd34a94d2abb04a5feb4"
+          "workspace_pdf_sha256": "e333ab5727bf96c7471844084c5953b1badb539753cc843d1780007161b30934"
         },
         "d_grounded_critic": {
           "pdf": "D_grounded_criticism.pdf",
           "pages": 14,
           "standalone_source_compiled": true,
           "export_text_and_pixels_match_workspace_pdf": true,
-          "workspace_pdf_sha256": "a57f5e864b47e9ecdb33db881f33f1ab450d8f503058ba4c688a0a5f0eaedac9"
+          "workspace_pdf_sha256": "6e848e7faa1c9ba798330c305c39fd7a9c0b8b7c876e9a0c24dab5e83fd75a64"
         }
       }
     }

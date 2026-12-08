@@ -10,7 +10,7 @@
         "yu2022museformer",
         "yu2026midirepa"
       ],
-      "sha256": "3b26d09613fd0e71011b93c017edbc06c0e155ae066578f0c19da71875af2413",
+      "sha256": "5b65c4fd88b2b6bc4334884295f6c545db107d01cb4aa62fe9a322d5e0e8245d",
       "edition": "public"
     },
     "papers/a_structure/source/neurips.tex": {
@@ -33,7 +33,7 @@
         "rouard2025musicgenstem",
         "wu2026stemphonic"
       ],
-      "sha256": "c0359ad6eb0a0c2138c9f857e55c803adaf2a61eea732abc5267ff5e22a4faee",
+      "sha256": "b81de506891b0307afce8cf8f3e0738c6094060fd8830010833a0080ca1c6e6b",
       "edition": "public"
     },
     "papers/b_intervention/source/neurips.tex": {
@@ -53,7 +53,7 @@
         "li2026aria",
         "sarawagi2004semimarkov"
       ],
-      "sha256": "816e7c72c789635dac99942e21a4e5de6b559aac2fc7c3759d0a68cf605f1015",
+      "sha256": "97b477c6e6e22a6dca96a210e028175950aed0b6137f96571294592ea04355b1",
       "edition": "public"
     },
     "papers/c_singability/source/neurips.tex": {
@@ -73,7 +73,7 @@
         "kilgour2019fad",
         "zhu2026muqeval"
       ],
-      "sha256": "7b3d46014d8165465d052a8441a3d1e3f22ef8ab68a200f6290352d57535b20b",
+      "sha256": "6c7481d994be5cfa4b4ddbcc27c111736ee524863b559f1e872f770187f3bfde",
       "edition": "public"
     },
     "papers/d_grounded_critic/source/neurips.tex": {

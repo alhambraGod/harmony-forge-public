@@ -1,6 +1,6 @@
 # Harmony Forge · 和鸣锻造
 
-本仓库公开 Harmony Forge 的四篇英文稿件、排版源码和已发表述所依据的汇总证据。A 稿研究钢琴 MIDI 的音高预测，B、C、D 在本次公开版本中分别提出多轨编辑、歌词与旋律对齐、可定位音乐评论的研究方案。
+[harmony-forge-public](https://github.com/alhambraGod/harmony-forge-public) 收录 Harmony Forge 的四篇英文稿件、LaTeX 排版源码和支撑文中结论的汇总证据。A 稿研究钢琴 MIDI 的音高预测，B、C、D 在本次公开版本中分别提出多轨编辑、歌词与旋律对齐、可定位音乐评论的研究方案。
 
 | 查找内容 | 入口 |
 | --- | --- |

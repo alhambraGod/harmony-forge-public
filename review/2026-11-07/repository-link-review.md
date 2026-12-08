@@ -2,9 +2,11 @@
 
 Reviewed 7 November 2026. Scope: adding the project repository to all four manuscripts and both editions, preservation of manuscript content, PDF link integrity, layout, and delivery bundles. No research novelty or empirical-readiness reassessment was performed.
 
+The addresses and hashes below describe the 7 November release. The current manuscripts and downloads are in [harmony-forge-public](https://github.com/alhambraGod/harmony-forge-public).
+
 ## Outcome
 
-Passed. Each manuscript now contains a **Code availability.** paragraph before its references, identifying the project repository as [https://github.com/alhambraGod/harmony-forge](https://github.com/alhambraGod/harmony-forge). The HTTPS address corresponds to the configured Git `origin` (`git@github.com:alhambraGod/harmony-forge.git`). This review verifies the PDF link target and project configuration; it does not establish anonymous remote availability or synchronization of the current local manuscripts/code to GitHub.
+Passed. Each manuscript now contains a **Code availability.** paragraph before its references, identifying the project repository as `https://github.com/alhambraGod/harmony-forge`. The HTTPS address corresponds to the configured Git `origin` (`git@github.com:alhambraGod/harmony-forge.git`). This review verifies the PDF link target and project configuration; it does not establish anonymous remote availability or synchronization of the current local manuscripts/code to GitHub.
 
 | Paper | Public pages | NeurIPS pages | Repository-link page in both editions |
 |---|---:|---:|---:|
